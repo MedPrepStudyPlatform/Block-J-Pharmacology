@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MedPrep · Block-J · Pharmacology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5fafd;
+            color: #15304c;
+            line-height: 1.5;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .progress-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #f5fafd;
+            padding-top: 5px;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .main-header {
+            background: #0a2c48;
+            color: white;
+            width: 100%;
+            padding: 20px 0;
+            box-shadow: 0 12px 28px -10px rgba(10, 44, 72, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-wrapper {
+            background: white;
+            padding: 8px 28px;
+            border-radius: 80px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #1ecbe1;
+            transition: transform 0.2s ease;
+        }
+
+        .logo-wrapper:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-img {
+            height: 65px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .pill-nav {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 6px 16px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(30, 203, 225, 0.5);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .pill-nav span {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: white;
+            letter-spacing: 0.3px;
+        }
+
+        .pill-nav i {
+            color: #1ecbe1;
+            margin-right: 6px;
+        }
+
+        .score-panel {
+            background: white;
+            border-radius: 60px;
+            padding: 16px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 18px -6px #b5d9f0;
+            border: 1px solid #cbe5f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .score-panel.hidden-panel {
+            display: none;
+        }
+
+        .score-title {
+            font-family: 'Outfit', sans-serif;
+            color: #0a2c48;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .score-value {
+            background: #0a2c48;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .progress-bar {
+            background: white;
+            border-radius: 40px;
+            padding: 12px 20px;
+            border: 1px solid #cbe5f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .progress-text {
+            font-weight: 600;
+            color: #0a2c48;
+            font-size: 0.9rem;
+        }
+
+        .progress-fill {
+            height: 10px;
+            background: #1ecbe1;
+            border-radius: 20px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-bg {
+            flex-grow: 1;
+            background: #e1f0fa;
+            border-radius: 20px;
+            height: 10px;
+            min-width: 100px;
+        }
+
+        .mcq-card {
+            background: white;
+            border-radius: 24px;
+            padding: 22px;
+            margin-bottom: 25px;
+            border: 1px solid #cde1f0;
+            box-shadow: 0 6px 14px -6px #aac9e2;
+            transition: all 0.2s ease;
+        }
+
+        .mcq-card:hover {
+            box-shadow: 0 10px 20px -8px #aac9e2;
+        }
+
+        .mcq-card.correct-ans {
+            border-left: 8px solid #10b981;
+            background: #f0fdf4;
+        }
+
+        .mcq-card.wrong-ans {
+            border-left: 8px solid #f44336;
+            background: #fff3f5;
+        }
+
+        .mcq-card.unanswered-ans {
+            border-left: 8px solid #ff9800;
+            background: #fff8e7;
+        }
+
+        .q-num {
+            font-weight: 700;
+            color: #0a2c48;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 18px;
+            color: #1a3a5a;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .option {
+            background: #f1f9ff;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 1px solid #c3dcf2;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .option:hover {
+            background: #d7ecfd;
+            border-color: #1ecbe1;
+            transform: translateX(3px);
+        }
+
+        .option.selected {
+            background: #1ecbe1;
+            color: #0a2c48;
+            border-color: #0a2c48;
+            font-weight: 600;
+        }
+
+        .option.correct-option {
+            background: #10b981;
+            color: white;
+            border-color: #0e6e4a;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .option.wrong-option {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+            pointer-events: none;
+        }
+
+        .explanation-box {
+            margin-top: 20px;
+            background: #f4f9ff;
+            padding: 16px 20px;
+            border-radius: 20px;
+            border-left: 5px solid #0a2c48;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            color: #0a2c48;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0 50px;
+        }
+
+        .primary-btn {
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            background: #0a2c48;
+            color: white;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .primary-btn:hover {
+            background: #1ecbe1;
+            color: #0a2c48;
+            transform: scale(1.02);
+        }
+
+        .primary-btn.disabled-btn,
+        .primary-btn:disabled {
+            background: #9aaebf;
+            color: #f0f4f8;
+            cursor: not-allowed;
+            transform: none;
+            pointer-events: none;
+        }
+
+        .main-footer {
+            background: #0a2c48;
+            color: #ffffffcc;
+            text-align: center;
+            padding: 24px 20px;
+            margin-top: 30px;
+            border-top: 1px solid #1ecbe1;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-content i {
+            color: #1ecbe1;
+            margin-right: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 15px; }
+            .header-inner { padding: 0 15px; flex-direction: column; text-align: center; }
+            .logo-wrapper { padding: 6px 20px; }
+            .logo-img { height: 50px; }
+            .pill-nav { padding: 5px 12px; gap: 6px; }
+            .pill-nav span { font-size: 0.75rem; }
+            .score-panel { padding: 14px 18px; flex-direction: column; text-align: center; border-radius: 30px; }
+            .score-title { font-size: 1rem; justify-content: center; }
+            .score-value { font-size: 1rem; padding: 5px 16px; }
+            .options { gap: 10px; }
+            .option { padding: 10px 16px; font-size: 0.85rem; }
+            .question-text { font-size: 0.95rem; }
+            .mcq-card { padding: 18px; }
+            .primary-btn { padding: 12px 28px; font-size: 0.9rem; }
+            .progress-bar { flex-direction: column; text-align: center; }
+            .progress-bg { width: 100%; min-width: auto; }
+            .main-footer { padding: 20px 16px; font-size: 0.75rem; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 12px; }
+            .header-inner { padding: 0 12px; }
+            .logo-wrapper { padding: 5px 16px; }
+            .logo-img { height: 42px; }
+            .mcq-card { padding: 15px; border-radius: 20px; }
+            .question-text { font-size: 0.9rem; }
+            .option { padding: 8px 14px; font-size: 0.8rem; }
+            .explanation-box { padding: 12px 15px; font-size: 0.85rem; }
+            .score-value { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-inner">
+        <div class="logo-wrapper">
+            <img src="Gemini_Generated_Image_n3wf4vn3wf4vn3wf.jpg" alt="MedPrep Logo" class="logo-img">
+        </div>
+        <div class="pill-nav">
+            <span><i class="fas fa-capsules"></i> Block-J</span>
+            <span><i class="fas fa-file-alt"></i> Pharmacology</span>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div id="scorePanelContainer" class="score-panel hidden-panel"></div>
+
+    <div class="progress-sticky">
+        <div class="progress-bar">
+            <span class="progress-text" id="progressText">0/100 Answered</span>
+            <div class="progress-bg">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text" id="scorePreview"></span>
+        </div>
+    </div>
+
+    <div id="mcqContent"></div>
+</div>
+
+<footer class="main-footer">
+    <div class="footer-content">
+        <i class=""></i> © MedPrep · All Rights Reserved.
+    </div>
+</footer>
+
+<script>
+    
+    const questions = [
+        
+    
+    
+   
+    
+    {
+        "id": 1,
+        "question": "A 74-year-old man with Parkinson's disease has been taking levodopa/carbidopa for the past 8 years. Recently, he noticed that the medication provides relief from his rigidity and bradykinesia for only 1-2 hours instead of the previous 4-5 hours. His symptoms return predictably before the next dose is due, which has made it difficult for him to perform daily activities. He also experiences involuntary writhing movements of his face and limbs that peak approximately 90 minutes after each dose. Which pharmacologic strategy would most effectively address the predictable return of symptoms before the next dose without worsening his dyskinesia?",
+        "options": [
+            "Increase each levodopa dose by 50%",
+            "Add benztropine to his regimen",
+            "Add entacapone to his regimen",
+            "Switch to ropinirole monotherapy",
+            "Discontinue the carbidopa component"
+        ],
+        "correct": 2,
+        "explanation": "Wearing-off phenomenon results from progressive loss of nigrostriatal dopaminergic terminals. Entacapone is a COMT inhibitor that extends levodopa half-life by preventing peripheral metabolism, reducing off-time without increasing peak dyskinesias. Increasing levodopa dose would worsen dyskinesias, while anticholinergics like benztropine do not address wearing-off."
+    },
+    {
+        "id": 2,
+        "question": "A 29-year-old woman with generalized tonic-clonic seizures has been seizure-free on phenytoin monotherapy for the past 3 years. During her routine follow-up visit, she reports that her gums have progressively enlarged and now bleed easily when she brushes her teeth. She has also noticed unwanted hair growth on her face and chest, and her facial features have become coarser over time. Her serum phenytoin level is 16 mcg/mL, which is within the therapeutic range of 10-20 mcg/mL. What is the most appropriate management approach for her adverse effects?",
+        "options": [
+            "Reduce dose to achieve level below 10 mcg/mL",
+            "Add folic acid supplementation to reverse changes",
+            "Add a calcium channel blocker for gum hyperplasia",
+            "Continue current dose as effects are dose-independent",
+            "Discontinue phenytoin and switch to another agent"
+        ],
+        "correct": 4,
+        "explanation": "Gingival hyperplasia, hirsutism, and facial coarsening are dose-independent adverse effects of chronic phenytoin use that do not correlate with serum levels. They do not resolve with dose reduction within therapeutic range and require drug discontinuation for improvement. Switching to an alternative anti-epileptic like levetiracetam or lamotrigine is appropriate if effects are unacceptable."
+    },
+    {
+        "id": 3,
+        "question": "A 45-year-old woman with bipolar I disorder has been stable on lithium carbonate for the past 2 years. She presents to the emergency department with complaints of nausea, vomiting, coarse tremor of her hands, ataxia, and confusion. Her family reports that she has been compliant with her lithium and has no history of overdose. Her serum lithium level is 2.2 mEq/L (therapeutic range 0.6-1.2). Further history reveals that she started taking ibuprofen 600 mg three times daily for menstrual cramps one week ago. Which pharmacokinetic mechanism best explains her lithium toxicity?",
+        "options": [
+            "Increased intestinal absorption of lithium",
+            "NSAID-induced reduction in glomerular filtration rate",
+            "Increased distal tubular reabsorption of lithium",
+            "Displacement of lithium from plasma albumin binding",
+            "Conversion of lithium to a toxic metabolite"
+        ],
+        "correct": 1,
+        "explanation": "NSAIDs inhibit renal prostaglandin synthesis, reducing afferent arteriolar vasodilation and decreasing GFR. Since 95% of lithium is excreted unchanged by the kidneys, reduced GFR causes lithium accumulation. Unlike thiazide diuretics, NSAIDs act through hemodynamic mechanisms. Treatment includes drug cessation, IV fluids, and hemodialysis for severe toxicity."
+    },
+    {
+        "id": 4,
+        "question": "A 68-year-old man with chronic insomnia has been taking zolpidem 10 mg nightly for the past 2 years. Due to perceived tolerance, his physician recently increased his dose to 12.5 mg extended-release. One morning, his wife reports that he got out of bed around 2 AM, dressed himself, drove his car to a convenience store, and had a minor accident. He has absolutely no memory of this event and is deeply distressed by the revelation. Which property of zolpidem explains this serious adverse effect?",
+        "options": [
+            "Selective alpha-1 GABAA receptor binding",
+            "Barbiturate-like withdrawal causing excitation",
+            "Anticholinergic activity leading to delirium",
+            "Melatonin receptor antagonism disrupting sleep",
+            "Orexin receptor activation promoting wakefulness"
+        ],
+        "correct": 0,
+        "explanation": "Zolpidem selectively binds to GABAA receptors containing the alpha-1 subunit. At higher doses, it can cause complex sleep-related behaviors including sleepwalking, sleep-driving, and amnesia by inducing a dissociated state where wakefulness and sleep coexist. Immediate discontinuation is required, and the FDA mandates a boxed warning for these behaviors."
+    },
+    {
+        "id": 5,
+        "question": "A 55-year-old man with alcohol use disorder is brought to the emergency department by his family due to acute confusion and difficulty walking. On examination, he has ataxia, nystagmus, and ophthalmoplegia. His family reports he has been drinking heavily for decades and eating poorly. He is diagnosed with Wernicke encephalopathy. Which vitamin deficiency is responsible for this condition, and what is the correct immediate treatment?",
+        "options": [
+            "Niacin deficiency; oral niacin supplementation",
+            "Cobalamin deficiency; intramuscular cobalamin",
+            "Pyridoxine deficiency; oral pyridoxine",
+            "Thiamine deficiency; intravenous thiamine",
+            "Riboflavin deficiency; intravenous riboflavin"
+        ],
+        "correct": 3,
+        "explanation": "Wernicke encephalopathy results from thiamine (B1) deficiency, most common in alcohol use disorder. Treatment is IV thiamine 500 mg TID for 3-5 days. It is critical to administer thiamine BEFORE any glucose, as glucose loading can precipitate acute Wernicke by utilizing remaining thiamine stores. Untreated, 80% progress to Korsakoff syndrome."
+    },
+    {
+        "id": 6,
+        "question": "Which of the following correctly describes the mechanism by which benzodiazepines produce their anxiolytic and sedative effects at the cellular level? Benzodiazepines are widely prescribed for anxiety disorders, insomnia, and seizure disorders. Unlike barbiturates, benzodiazepines have a wider therapeutic index and are safer in overdose. Understanding their precise mechanism helps explain their clinical effects and adverse effect profile.",
+        "options": [
+            "Direct opening of chloride channels independent of GABA",
+            "Positive allosteric modulation increasing channel opening frequency",
+            "Antagonism of NMDA receptors in the cortex and hippocampus",
+            "Inhibition of voltage-gated calcium channels in thalamus",
+            "Activation of alpha-2 adrenergic receptors in brainstem"
+        ],
+        "correct": 1,
+        "explanation": "Benzodiazepines are positive allosteric modulators of GABAA receptors. They bind at the alpha-gamma subunit interface, increasing GABA's affinity and enhancing the frequency of chloride channel opening. This leads to hyperpolarization and reduced neuronal excitability. Flumazenil is a competitive antagonist that rapidly reverses benzodiazepine effects."
+    },
+    {
+        "id": 7,
+        "question": "A 35-year-old woman with chronic migraine has been suffering from headaches on 15 days per month for the past year. She has failed prophylactic trials of propranolol, topiramate, and amitriptyline due to either inefficacy or intolerable side effects. Her neurologist decides to start her on a monoclonal antibody targeting the CGRP pathway for migraine prevention. Which medication works by binding directly to the CGRP ligand (rather than the receptor), and what is its route of administration?",
+        "options": [
+            "Erenumab; subcutaneous injection monthly",
+            "Ubrogepant; oral tablet as needed",
+            "Galcanezumab; subcutaneous injection monthly",
+            "Rimegepant; oral tablet as needed",
+            "Sumatriptan; subcutaneous injection as needed"
+        ],
+        "correct": 2,
+        "explanation": "Galcanezumab is a monoclonal antibody that binds directly to the CGRP ligand, preventing receptor activation. Erenumab targets the CGRP receptor instead. Both are administered subcutaneously monthly for migraine prevention. Gepants (ubrogepant, rimegepant) are oral agents for acute treatment, not prevention."
+    },
+    {
+        "id": 8,
+        "question": "A 35-year-old woman with obsessive-compulsive disorder has been taking fluoxetine 80 mg daily for the past 14 weeks with minimal improvement. She continues to spend 3-4 hours each day performing compulsive handwashing and checking behaviors. She reports good adherence and no significant side effects. Her psychiatrist determines she has treatment-resistant OCD. Which augmentation strategy has the strongest evidence base for treatment-resistant OCD when added to an SSRI?",
+        "options": [
+            "Adding aripiprazole (atypical antipsychotic)",
+            "Adding propranolol (beta-blocker)",
+            "Adding benztropine (anticholinergic)",
+            "Adding lithium (mood stabilizer)",
+            "Adding buspirone (anxiolytic)"
+        ],
+        "correct": 0,
+        "explanation": "For treatment-resistant OCD after adequate SSRI trials, augmentation with atypical antipsychotics (especially aripiprazole and risperidone) has the strongest evidence. Aripiprazole is a partial D2 agonist that modulates dopaminergic transmission in cortico-striato-thalamo-cortical circuits. Clomipramine is effective but has significant side effects, making it second-line."
+    },
+    {
+        "id": 9,
+        "question": "Which of the following correctly describes the mechanism of action of sumatriptan in the acute treatment of migraine headaches? Sumatriptan is considered first-line therapy for moderate-to-severe migraine attacks. It is available in multiple formulations including oral, subcutaneous, and intranasal preparations. Unlike preventive migraine medications, sumatriptan is taken only when a migraine occurs and is not used for daily prophylaxis.",
+        "options": [
+            "Non-selective beta-adrenergic receptor blockade",
+            "CGRP receptor antagonism on trigeminal nerves",
+            "Dopamine D2 receptor blockade in chemoreceptor zone",
+            "5-HT1B and 5-HT1D receptor agonism",
+            "COX-2 selective inhibition reducing prostaglandins"
+        ],
+        "correct": 3,
+        "explanation": "Sumatriptan is a 5-HT1B/1D receptor agonist. 5-HT1B agonism constricts dilated cerebral arteries; 5-HT1D agonism inhibits CGRP release from trigeminal nerves, reducing neurogenic inflammation. It is contraindicated in coronary artery disease due to vasospasm risk. Subcutaneous route provides fastest onset."
+    },
+    {
+        "id": 10,
+        "question": "A 62-year-old man with essential tremor has been prescribed propranolol for symptom control. He has a known history of mild intermittent asthma but reports that his asthma is well-controlled with occasional use of his rescue inhaler. His primary care physician is concerned about the safety of propranolol given his asthma history. Which statement regarding the use of propranolol in this patient is most accurate?",
+        "options": [
+            "Propranolol is safe at low doses for essential tremor",
+            "Propranolol is contraindicated; use cardioselective beta-blocker",
+            "Propranolol can be used with concurrent beta-2 agonist",
+            "Propranolol is safe with long-acting formulation only",
+            "Propranolol requires baseline spirometry before use"
+        ],
+        "correct": 1,
+        "explanation": "Propranolol is a non-selective beta-blocker that blocks beta-2 receptors, causing bronchoconstriction. It is absolutely contraindicated in asthma regardless of severity. For essential tremor in asthmatics, cardioselective beta-1 blockers (metoprolol, atenolol) are preferred. Alternative treatments include primidone, topiramate, or gabapentin."
+    },
+    {
+        "id": 11,
+        "question": "A 45-year-old man with major depressive disorder has failed trials of fluoxetine and venlafaxine. His psychiatrist prescribes phenelzine. Three weeks into treatment, he presents with severe occipital headache, palpitations, and blood pressure of 210/115 mmHg after eating aged cheese at a party. What is the mechanism of this reaction, and why does it occur specifically with this class of antidepressants?",
+        "options": [
+            "Serotonin syndrome from excessive 5-HT2A receptor activation",
+            "Hypertensive crisis from tyramine-induced norepinephrine release due to MAO-A inhibition",
+            "Anticholinergic toxicity from muscarinic receptor blockade in the gut",
+            "Dopamine supersensitivity from prolonged D2 receptor blockade",
+            "Idiosyncratic vasculitis from drug-induced immune complex deposition"
+        ],
+        "correct": 1,
+        "explanation": "Phenelzine is an irreversible non-selective MAO inhibitor. MAO-A in the gut normally degrades dietary tyramine; its inhibition allows tyramine absorption, which enters adrenergic neurons and displaces norepinephrine, causing hypertensive crisis. This reaction is specific to MAOIs because SSRIs and SNRIs do not affect MAO enzymes and thus do not cause tyramine interactions."
+    },
+    {
+        "id": 12,
+        "question": "A 35-year-old woman with treatment-resistant depression has failed SSRIs and SNRIs. Her psychiatrist explains the monoamine hypothesis of depression and prescribes a tricyclic antidepressant (TCA). Which statement correctly describes the mechanism of action of TCAs, and what is a significant adverse effect that limits their use as first-line agents?",
+        "options": [
+            "Selective serotonin reuptake inhibition; causes sexual dysfunction",
+            "Reversible MAO-A inhibition; causes hypertensive crisis",
+            "Non-selective norepinephrine and serotonin reuptake inhibition; causes cardiotoxicity",
+            "Selective norepinephrine reuptake inhibition; causes insomnia",
+            "Dual dopamine and norepinephrine reuptake inhibition; causes psychosis"
+        ],
+        "correct": 2,
+        "explanation": "TCAs (amitriptyline, nortriptyline, imipramine) non-selectively inhibit both norepinephrine and serotonin reuptake transporters. Their significant adverse effects include cardiotoxicity (QT prolongation, sodium channel blockade), anticholinergic effects (dry mouth, constipation, urinary retention), and alpha-1 blockade (orthostatic hypotension). These side effects make SSRIs first-line despite TCAs' comparable efficacy."
+    },
+    {
+        "id": 13,
+        "question": "A 28-year-old woman with generalized tonic-clonic seizures is started on carbamazepine. Which of the following correctly describes the mechanism of action of carbamazepine, and what is a clinically significant drug interaction that prescribers must watch for when adding other medications?",
+        "options": [
+            "Enhances GABA activity; inhibits CYP450 enzymes",
+            "Blocks voltage-gated sodium channels; induces CYP450 enzymes",
+            "Blocks T-type calcium channels; no significant interactions",
+            "Enhances chloride channel opening; inhibits glucuronidation",
+            "Blocks AMPA receptors; induces UDP-glucuronosyltransferase"
+        ],
+        "correct": 1,
+        "explanation": "Carbamazepine blocks voltage-gated sodium channels in their inactivated state, preventing repetitive neuronal firing. It is a potent inducer of CYP3A4, CYP2C9, and CYP2C19, reducing levels of oral contraceptives, warfarin, phenytoin, and many other drugs. This autoinduction also leads to decreased carbamazepine levels over the first 3-4 weeks of therapy, requiring dose adjustment."
+    },
+    {
+        "id": 14,
+        "question": "A 68-year-old man with Parkinson's disease has been on levodopa/carbidopa for 6 years. He now reports wearing-off phenomenon and peak-dose dyskinesias. His neurologist considers adding a COMT inhibitor. What is the rationale for combining entacapone with levodopa, and which pharmacokinetic parameter does entacapone primarily affect?",
+        "options": [
+            "Entacapone increases levodopa absorption; increases Cmax",
+            "Entacapone extends levodopa half-life; prolongs duration without increasing peak concentration",
+            "Entacapone enhances levodopa penetration across BBB; increases brain dopamine",
+            "Entacapone reduces levodopa protein binding; increases free fraction",
+            "Entacapone inhibits levodopa renal excretion; increases trough levels"
+        ],
+        "correct": 1,
+        "explanation": "Entacapone is a peripheral COMT inhibitor that prevents conversion of levodopa to 3-OMD, extending levodopa plasma half-life from 1.5 to 2.5 hours. Unlike increasing levodopa dose (which raises Cmax and worsens dyskinesias), entacapone prolongs duration without increasing peak concentration, reducing off-time by 1-2 hours daily. It does not cross the blood-brain barrier."
+    },
+    {
+        "id": 15,
+        "question": "A 32-year-old woman with chronic migraine (14 headache days per month) is started on topiramate for prophylaxis. She asks her neurologist how this medication works to prevent migraines. Which of the following best describes the multiple mechanisms of action of topiramate in migraine prophylaxis?",
+        "options": [
+            "5-HT1B/1D receptor agonism and cerebral vasoconstriction",
+            "Voltage-gated sodium channel blockade, GABA potentiation, and AMPA/kainate antagonism",
+            "CGRP receptor antagonism and inhibition of neurogenic inflammation",
+            "Beta-adrenergic receptor blockade and reduction of sympathetic outflow",
+            "Calcium channel blockade and inhibition of cortical spreading depression"
+        ],
+        "correct": 1,
+        "explanation": "Topiramate has multiple mechanisms: blocks voltage-gated sodium channels, potentiates GABA-A receptor activity (enhancing inhibition), and antagonizes AMPA/kainate glutamate receptors (reducing excitation). It also inhibits carbonic anhydrase (causing paresthesias and kidney stones). These actions reduce cortical spreading depression and neuronal hyperexcitability. It is one of the most effective oral migraine prophylactics."
+    },
+    {
+        "id": 16,
+        "question": "A 30-year-old man with a history of opioid use disorder presents to a medication-assisted treatment clinic seeking help. His provider explains the options for long-term management, including methadone and buprenorphine. Which statement correctly differentiates buprenorphine from methadone in terms of its pharmacological properties and clinical advantages?",
+        "options": [
+            "Buprenorphine is a full mu agonist; methadone is a partial agonist",
+            "Buprenorphine is a partial mu agonist with a ceiling effect; methadone is a full agonist with no ceiling",
+            "Buprenorphine has no withdrawal syndrome; methadone causes severe withdrawal",
+            "Buprenorphine is only available orally; methadone is only injectable",
+            "Buprenorphine has higher abuse potential than methadone"
+        ],
+        "correct": 1,
+        "explanation": "Buprenorphine is a partial mu-opioid receptor agonist with a ceiling effect on respiratory depression and euphoria, making it safer in overdose and reducing abuse potential. Methadone is a full mu agonist with no ceiling effect, requiring strict monitoring due to QT prolongation and overdose risk. Buprenorphine's partial agonist property also allows office-based prescribing (DATA 2000 waiver), unlike methadone which requires specialized clinics."
+    },
+    {
+        "id": 17,
+        "question": "A 55-year-old man is scheduled for elective knee replacement surgery. The anesthesiologist plans to use propofol for induction of general anesthesia. Which of the following best describes the mechanism of action of propofol, and what is its major advantage over barbiturates for induction?",
+        "options": [
+            "NMDA receptor antagonist; causes less respiratory depression",
+            "Positive allosteric GABAA modulator; rapid onset and offset with quick awakening",
+            "Alpha-2 adrenergic agonist; provides analgesia and sedation",
+            "Dopamine D2 receptor antagonist; antiemetic properties",
+            "Voltage-gated calcium channel blocker; myocardial protection"
+        ],
+        "correct": 1,
+        "explanation": "Propofol is a positive allosteric modulator of GABAA receptors (similar to barbiturates but with different binding site). Its major advantage is ultra-short duration due to rapid redistribution and metabolism, allowing quick awakening (5-10 minutes) even after prolonged infusion. Unlike barbiturates, propofol has antiemetic properties, less hangover, and is associated with faster recovery. Pain on injection is a common adverse effect."
+    },
+    {
+        "id": 18,
+        "question": "A 42-year-old woman is undergoing a dental procedure and receives lidocaine with epinephrine for local anesthesia. Her dentist explains that epinephrine is added to prolong the anesthetic effect. Which of the following correctly describes the mechanism by which local anesthetics like lidocaine produce neural blockade, and why does epinephrine extend their duration?",
+        "options": [
+            "Block voltage-gated sodium channels from inside; epinephrine causes vasoconstriction reducing systemic absorption",
+            "Block voltage-gated calcium channels; epinephrine increases neuronal uptake of lidocaine",
+            "Enhance GABAA receptor activity; epinephrine prevents CNS entry",
+            "Block potassium channels; epinephrine reduces nerve firing frequency",
+            "Antagonize NMDA receptors; epinephrine increases protein binding"
+        ],
+        "correct": 0,
+        "explanation": "Local anesthetics (lidocaine) in their uncharged form cross the nerve membrane, then become charged and bind to the intracellular portion of voltage-gated sodium channels, preventing depolarization. Epinephrine is a vasoconstrictor (alpha-1 agonist) that reduces local blood flow, decreasing systemic absorption and prolonging duration of action. This also reduces peak plasma levels, lowering toxicity risk."
+    },
+    {
+        "id": 19,
+        "question": "A medical student is studying the pharmacology of drugs used in anesthesia. He learns about ketamine, which is unique among induction agents. Which of the following correctly describes the mechanism of action of ketamine, and what is its major advantage in certain clinical situations such as trauma or hypovolemic patients?",
+        "options": [
+            "GABAA agonist; causes bradycardia and hypotension",
+            "NMDA receptor antagonist; maintains cardiovascular stability and provides analgesia",
+            "Alpha-2 agonist; causes bradycardia and sedation",
+            "Dopamine antagonist; causes hypotension and sedation",
+            "Muscarinic agonist; causes bradycardia and bronchorrhea"
+        ],
+        "correct": 1,
+        "explanation": "Ketamine is a non-competitive NMDA receptor antagonist that produces dissociative anesthesia. Unlike propofol and barbiturates, ketamine stimulates the sympathetic nervous system, maintaining blood pressure and heart rate, making it ideal for hypovolemic or hemodynamically unstable patients. It also provides potent analgesia and bronchodilation. Emergence reactions (hallucinations, delirium) are a major disadvantage, often managed with benzodiazepines."
+    },
+    {
+        "id": 20,
+        "question": "A 25-year-old man with a history of recurrent seizures is started on lamotrigine as monotherapy for focal epilepsy. His physician explains the titration schedule and the importance of slow dose escalation. Which of the following best describes the mechanism of action of lamotrigine, and what is the most serious adverse effect that requires slow titration to prevent?",
+        "options": [
+            "Blocks voltage-gated sodium channels; Stevens-Johnson syndrome",
+            "Enhances GABA synthesis; hepatotoxicity",
+            "Blocks T-type calcium channels; aplastic anemia",
+            "Inhibits carbonic anhydrase; kidney stones",
+            "AMPA receptor antagonist; weight gain"
+        ],
+        "correct": 0,
+        "explanation": "Lamotrigine blocks voltage-gated sodium channels (similar to phenytoin and carbamazepine) and also inhibits voltage-gated calcium channels, stabilizing neuronal membranes. The most serious adverse effect is Stevens-Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN), occurring in 0.3-0.8% of patients, with highest risk during the first 2-8 weeks. Slow titration (starting at 25mg daily for 2 weeks) significantly reduces SJS risk, especially when used without valproate."
+    },
+    {
+        "id": 21,
+        "question": "A 28-year-old woman with absence seizures (petit mal) is started on ethosuximide. She asks her neurologist how this medication works differently from other anti-epileptic drugs she has heard about. Which of the following correctly describes the mechanism of action of ethosuximide, and why is it specifically effective for absence seizures rather than generalized tonic-clonic seizures?",
+        "options": [
+            "Blocks voltage-gated sodium channels; effective for all seizure types",
+            "Blocks T-type calcium channels in thalamic relay neurons; prevents spike-and-wave discharges",
+            "Enhances GABA-A receptor activity; increases inhibitory tone",
+            "Blocks AMPA/kainate receptors; reduces excitatory transmission",
+            "Inhibits carbonic anhydrase; alters neuronal pH"
+        ],
+        "correct": 1,
+        "explanation": "Ethosuximide selectively blocks T-type calcium channels in thalamic relay neurons, which are responsible for generating the spike-and-wave discharges characteristic of absence seizures. T-type channels mediate burst firing in thalamocortical circuits. Unlike sodium channel blockers (phenytoin, carbamazepine), ethosuximide is ineffective for tonic-clonic or focal seizures because those seizure types involve different pathophysiological mechanisms (sodium channel-mediated rapid firing)."
+    },
+    {
+        "id": 22,
+        "question": "A 62-year-old man with Parkinson's disease has been on levodopa/carbidopa for 5 years with good response. He now develops new-onset confusion, hallucinations, and nightmares. His neurologist suspects drug-induced psychosis. Which medication is most appropriate to treat psychosis in a Parkinson's disease patient, and what property makes it preferred over typical antipsychotics like haloperidol?",
+        "options": [
+            "Quetiapine; minimal D2 receptor blockade and no worsening of parkinsonism",
+            "Risperidone; high D2 affinity and better efficacy",
+            "Olanzapine; dual D2/5-HT2 blockade with metabolic benefits",
+            "Haloperidol; potent D2 antagonist with minimal sedation",
+            "Aripiprazole; partial D2 agonist with mood stabilization"
+        ],
+        "correct": 0,
+        "explanation": "Quetiapine and clozapine are preferred antipsychotics for Parkinson's disease psychosis because they have minimal D2 receptor occupancy at therapeutic doses, thus not worsening motor symptoms. Typical antipsychotics (haloperidol) and high-potency atypicals (risperidone) block D2 receptors and can severely worsen parkinsonism. Clozapine is most effective but requires CBC monitoring for agranulocytosis; quetiapine is used first-line due to better safety profile."
+    },
+    {
+        "id": 23,
+        "question": "A 45-year-old woman with chronic migraine is prescribed sumatriptan for acute attack treatment. She has a history of hypertension controlled on lisinopril. She asks her pharmacist about potential risks. Which of the following is an absolute contraindication to sumatriptan use, and what is the mechanism that explains this contraindication?",
+        "options": [
+            "Uncontrolled hypertension; 5-HT1B agonism causes coronary and cerebral vasoconstriction",
+            "Liver disease; sumatriptan undergoes extensive first-pass metabolism",
+            "Kidney disease; sumatriptan is excreted unchanged in urine",
+            "Pregnancy; teratogenic risk in first trimester",
+            "Asthma; 5-HT1B agonism causes bronchoconstriction"
+        ],
+        "correct": 0,
+        "explanation": "Sumatriptan is a 5-HT1B/1D receptor agonist. 5-HT1B agonism causes vasoconstriction of cerebral arteries (therapeutic effect) but also coronary arteries and systemic vessels. Therefore, uncontrolled hypertension, coronary artery disease, history of myocardial infarction, and Prinzmetal angina are absolute contraindications due to risk of vasospasm and ischemia. Patients with controlled hypertension on medication are generally safe but should be monitored."
+    },
+    {
+        "id": 24,
+        "question": "A 55-year-old man is scheduled for surgery and requires general anesthesia. The anesthesiologist explains the stages of anesthesia from induction to recovery. Which of the following correctly describes the pharmacological effects that occur during Stage II (excitement stage) of anesthesia, and why is this stage clinically undesirable?",
+        "options": [
+            "Unconsciousness with regular breathing; ideal for intubation",
+            "Delirium, struggling, irregular breathing, and increased secretions; risk of laryngospasm",
+            "Surgical anesthesia with progressive muscle relaxation; safe for incision",
+            "Medullary paralysis with respiratory arrest; lethal overdose",
+            "Analgesia without amnesia; patient responsive but pain-free"
+        ],
+        "correct": 1,
+        "explanation": "Stage II (excitement or delirium stage) is characterized by uninhibited brainstem and spinal cord activity. Patients may exhibit struggling, shouting, irregular breathing, vomiting, and increased secretions. Laryngospasm and aspiration are significant risks. Modern anesthesia uses rapid-acting IV induction agents (propofol) to rapidly pass through Stage II, minimizing this dangerous period. Premedication with benzodiazepines or anticholinergics can also reduce Stage II effects."
+    },
+    {
+        "id": 25,
+        "question": "A 30-year-old man with a history of heroin use disorder is started on methadone maintenance therapy. He asks how methadone helps him stay off heroin without causing the intense euphoria and crash cycle. Which statement correctly describes the pharmacological properties of methadone that make it effective for opioid use disorder maintenance?",
+        "options": [
+            "Short-acting full mu agonist with rapid onset; requires multiple daily dosing",
+            "Long-acting full mu agonist with slow onset; prevents withdrawal and craving without intense euphoria",
+            "Partial mu agonist with ceiling effect; no withdrawal on discontinuation",
+            "Mu antagonist plus kappa agonist; blocks heroin effects and reduces craving",
+            "Long-acting opioid antagonist; precipitates withdrawal if heroin used"
+        ],
+        "correct": 1,
+        "explanation": "Methadone is a long-acting full mu-opioid receptor agonist (half-life 24-36 hours) with slow onset due to high protein binding and redistribution. This provides steady-state receptor occupancy, preventing withdrawal and reducing craving without the intense euphoria and crash cycle of short-acting opioids like heroin. Daily oral dosing with observed administration ensures compliance and reduces diversion. The long half-life allows once-daily dosing after stabilization."
+    },
+    {
+        "id": 26,
+        "question": "Which of the following correctly describes the difference between physiologic dependence, addiction, and tolerance as defined in the pharmacology of drugs of abuse? A medical student asks her preceptor to clarify these often-confused terms during a discussion about opioid prescribing. The preceptor explains that these concepts, while related, have distinct clinical meanings.",
+        "options": [
+            "Tolerance is compulsive drug use; dependence is increased dose requirement; addiction is withdrawal",
+            "Tolerance is withdrawal symptoms; dependence is craving; addiction is increased dose requirement",
+            "Tolerance requires higher dose for same effect; dependence causes withdrawal on cessation; addiction is compulsive use despite harm",
+            "Dependence is compulsive drug-seeking; tolerance is withdrawal; addiction is receptor downregulation",
+            "Tolerance and dependence are identical; addiction is a legal term with no medical meaning"
+        ],
+        "correct": 2,
+        "explanation": "Tolerance is a pharmacologic phenomenon requiring higher doses to achieve the same effect due to receptor desensitization or downregulation. Physical dependence manifests as withdrawal symptoms upon drug cessation. Addiction (substance use disorder) is a neurobiological disease characterized by compulsive drug use, loss of control, and continued use despite harm. A patient can be physically dependent on prescribed opioids (tolerance and withdrawal) without meeting criteria for addiction."
+    },
+    {
+        "id": 27,
+        "question": "A 48-year-old woman with restless legs syndrome is started on pramipexole. She asks her neurologist how this medication works. Which of the following best describes the mechanism of action of pramipexole, and what is a significant adverse effect associated with dopamine agonists that patients should be warned about?",
+        "options": [
+            "COMT inhibitor; increases levodopa half-life; causes dyskinesias",
+            "MAO-B inhibitor; prevents dopamine breakdown; causes serotonin syndrome",
+            "D2/D3 dopamine receptor agonist; causes impulse control disorders",
+            "Anticholinergic; reduces relative cholinergic excess; causes dry mouth",
+            "NMDA antagonist; reduces glutamate excitotoxicity; causes hallucinations"
+        ],
+        "correct": 2,
+        "explanation": "Pramipexole is a non-ergoline dopamine agonist with high selectivity for D2 and D3 receptors. In Parkinson's disease and restless legs syndrome, it directly stimulates postsynaptic dopamine receptors. A significant adverse effect unique to dopamine agonists is impulse control disorders (pathological gambling, hypersexuality, compulsive shopping, binge eating), occurring in 5-15% of patients. These behaviors may resolve upon dose reduction or discontinuation."
+    },
+    {
+        "id": 28,
+        "question": "A 25-year-old woman with epilepsy is pregnant and concerned about the teratogenic effects of her anti-epileptic medication. Her neurologist discusses the risks of different anti-epileptic drugs and recommends switching to a safer alternative. Which anti-epileptic drug is associated with the highest risk of neural tube defects (spina bifida) when used during the first trimester of pregnancy?",
+        "options": [
+            "Levetiracetam; low risk of major malformations",
+            "Lamotrigine; intermediate risk with folate supplementation",
+            "Phenytoin; causes fetal hydantoin syndrome",
+            "Valproate; highest risk of neural tube defects",
+            "Carbamazepine; causes facial clefts"
+        ],
+        "correct": 3,
+        "explanation": "Valproate has the highest teratogenic risk among anti-epileptic drugs, with neural tube defects (spina bifida) occurring in 1-2% of exposed fetuses (10-fold increased risk). It also causes reduced IQ and increased risk of autism and ADHD with intrauterine exposure. Women of childbearing potential should avoid valproate unless no alternative exists. Folic acid supplementation (4-5 mg daily) is recommended but does not eliminate risk."
+    },
+    {
+    "id": 29,
+    "question": "A 60-year-old man with Parkinson's disease is started on selegiline as adjunctive therapy. His cardiologist had previously prescribed a low-dose SSRI for mild depression. Which of the following correctly describes the mechanism of action of selegiline, and what is a potentially dangerous drug interaction that requires careful patient counseling?",
+    "options": [
+        "COMT inhibitor; risk of dyskinesias",
+        "MAO-B inhibitor; risk of serotonin syndrome when combined with SSRIs",
+        "Dopamine agonist; risk of impulse control disorders",
+        "NMDA antagonist; risk of hallucinations"
+    ],
+    "correct": 1,
+    "explanation": "Selegiline is a selective, irreversible MAO-B inhibitor. At standard doses (5-10 mg daily), it preferentially inhibits MAO-B, which metabolizes dopamine, increasing dopamine availability in the striatum. However, at higher doses, MAO-B selectivity is lost, causing MAO-A inhibition and risk of serotonin syndrome when combined with SSRIs, SNRIs, or meperidine. Patients should be counseled about this interaction even at therapeutic doses."
+},
+    {
+        "id": 30,
+        "question": "A 38-year-old woman with cluster headache is prescribed verapamil for prophylaxis. She asks her neurologist how a calcium channel blocker helps prevent her headaches. Which of the following best describes the proposed mechanism of verapamil in cluster headache prevention, and what cardiac monitoring parameter is essential during therapy?",
+        "options": [
+            "Blocks T-type calcium channels in thalamus; monitor liver function",
+            "Blocks L-type calcium channels in vascular smooth muscle and hypothalamus; monitor PR interval on ECG",
+            "Blocks N-type calcium channels in trigeminal nerve; monitor kidney function",
+            "Blocks P/Q-type calcium channels in cerebral cortex; monitor blood glucose",
+            "Blocks voltage-gated sodium channels in hypothalamus; monitor serum levels"
+        ],
+        "correct": 1,
+        "explanation": "Verapamil is an L-type calcium channel blocker. In cluster headache prophylaxis, it is thought to act on hypothalamic calcium channels (the hypothalamus is the circadian pacemaker implicated in cluster periodicity) and on cerebral vascular smooth muscle. Verapamil can slow AV conduction and cause heart block; baseline and follow-up ECGs are essential to monitor PR interval. First-degree heart block (PR >0.20 sec) or bradycardia requires dose adjustment or discontinuation."
+    },
+    {
+        "id": 31,
+        "question": "A 65-year-old man with Parkinson's disease has been on levodopa/carbidopa for 8 years. He now experiences severe off-periods with freezing and inability to move. His neurologist considers adding a dopamine agonist. Which of the following is a non-ergot dopamine agonist commonly used as adjunctive therapy in advanced Parkinson's disease, and what is a significant adverse effect unique to ergot-derived agonists that makes non-ergot agents preferred?",
+        "options": [
+            "Bromocriptine; causes pulmonary fibrosis",
+            "Pramipexole; causes impulse control disorders",
+            "Ropinirole; causes sudden sleep onset",
+            "Rotigotine; causes skin reactions",
+            "Apomorphine; causes severe nausea"
+        ],
+        "correct": 0,
+        "explanation": "Bromocriptine is an ergot-derived dopamine agonist associated with rare but serious fibrotic reactions including retroperitoneal, pulmonary, and cardiac valve fibrosis. Non-ergot agonists (pramipexole, ropinirole, rotigotine) do not carry this risk and are preferred. Ergot agonists (bromocriptine, pergolide, cabergoline) are now rarely used due to these fibrotic complications, though cabergoline is still used for hyperprolactinemia at low doses."
+    },
+    {
+        "id": 32,
+        "question": "A 52-year-old woman with major depressive disorder has failed three SSRIs and one SNRI. Her psychiatrist prescribes a tricyclic antidepressant (TCA). She asks how this medication differs from the SSRIs she has taken before. Which statement correctly describes a key pharmacological difference between TCAs and SSRIs, and what adverse effect is more common with TCAs due to this difference?",
+        "options": [
+            "TCAs block only serotonin; SSRIs block norepinephrine; SSRIs cause more sedation",
+            "TCAs block histamine and muscarinic receptors; SSRIs do not; TCAs cause more dry mouth and constipation",
+            "TCAs block dopamine receptors; SSRIs block serotonin; TCAs cause more weight gain",
+            "TCAs are MAO inhibitors; SSRIs are not; TCAs cause hypertensive crisis",
+            "TCAs are reversible; SSRIs are irreversible; TCAs have fewer withdrawal symptoms"
+        ],
+        "correct": 1,
+        "explanation": "TCAs (amitriptyline, nortriptyline, imipramine) have significant affinity for histamine H1 receptors (causing sedation and weight gain), muscarinic M1 receptors (causing dry mouth, constipation, urinary retention, blurred vision), and alpha-1 adrenergic receptors (causing orthostatic hypotension). SSRIs lack these receptor affinities, explaining their improved side effect profile. These anticholinergic effects limit TCA use in elderly patients due to risk of cognitive impairment and falls."
+    },
+    {
+        "id": 33,
+        "question": "A 22-year-old medical student experiences severe test anxiety with tachycardia, sweating, and trembling. His physician prescribes propranolol to be taken before exams. Which of the following best describes the mechanism by which propranolol reduces the peripheral manifestations of performance anxiety, and why does it not affect the cognitive symptoms of anxiety?",
+        "options": [
+            "Propranolol is a central GABAA agonist; it crosses BBB and causes sedation",
+            "Propranolol is a peripheral beta-blocker; it poorly crosses BBB so central cognitive symptoms are unaffected",
+            "Propranolol is a 5-HT1A partial agonist; it reduces serotonin release in amygdala",
+            "Propranolol is an alpha-2 agonist; it reduces sympathetic outflow from brainstem",
+            "Propranolol is a dopamine antagonist; it blocks reward pathways"
+        ],
+        "correct": 1,
+        "explanation": "Propranolol is a lipophilic non-selective beta-blocker, but its central effects at low doses are minimal. It reduces performance anxiety symptoms (tachycardia, tremor, sweating) by blocking peripheral beta-2 receptors on cardiac and vascular smooth muscle. It does not significantly affect the psychological (cognitive) symptoms of anxiety because it does not cross the blood-brain barrier sufficiently at therapeutic doses and does not act on central anxiety circuits. Unlike benzodiazepines, it has no sedative or dependence liability."
+    },
+    {
+        "id": 34,
+        "question": "A 40-year-old woman with chronic migraine is prescribed topiramate for prevention. After 4 weeks, she reports tingling in her fingers and around her mouth, weight loss of 5 kg, and difficulty finding words. Her neurologist explains that these are expected adverse effects. Which of the following correctly describes the mechanism responsible for the paresthesias (tingling) caused by topiramate?",
+        "options": [
+            "Voltage-gated sodium channel blockade; reduces neuronal excitability",
+            "Carbonic anhydrase inhibition; causes metabolic acidosis and altered nerve excitability",
+            "GABA potentiation; causes peripheral nerve hyperpolarization",
+            "AMPA receptor antagonism; reduces glutamate transmission",
+            "Calcium channel blockade; impairs neurotransmitter release"
+        ],
+        "correct": 1,
+        "explanation": "Topiramate is a carbonic anhydrase inhibitor (similar to acetazolamide). This causes mild metabolic acidosis (reduced serum bicarbonate), which alters neuronal membrane excitability and produces paresthesias (tingling) of the extremities and perioral region. This adverse effect is dose-dependent and often resolves with continued therapy or dose reduction. Other carbonic anhydrase side effects include kidney stones (due to hypercalciuria) and taste alterations. Paresthesias occur in approximately 30% of patients."
+    },
+    {
+        "id": 35,
+        "question": "A 58-year-old man with seizures is on phenytoin and develops nystagmus, ataxia, and slurred speech. His phenytoin level is 32 mcg/mL (therapeutic 10-20). Which of the following correctly describes the pharmacokinetic property of phenytoin that led to this toxicity despite a modest dose increase, and what is the appropriate management?",
+        "options": [
+            "First-order kinetics; reduce dose by 10%",
+            "Zero-order kinetics; hold dose until level decreases then restart at lower dose",
+            "Enterohepatic recirculation; add activated charcoal",
+            "High protein binding; administer IV albumin",
+            "Renal reabsorption; administer IV fluids"
+        ],
+        "correct": 1,
+        "explanation": "Phenytoin exhibits zero-order (saturable) kinetics because CYP2C9/CYP2C19 enzymes saturate within therapeutic range. Small dose increases cause disproportionately large rises in plasma concentration, leading to toxicity. Management requires holding phenytoin until levels decrease into therapeutic range (levels fall slowly due to zero-order kinetics). When restarting, use a lower dose (e.g., 30-50 mg reduction) and monitor levels. Nystagmus occurs at >20 mcg/mL, ataxia at >30 mcg/mL, lethargy/coma at >40 mcg/mL."
+    },
+    {
+        "id": 36,
+        "question": "A 28-year-old woman with newly diagnosed focal epilepsy is started on lamotrigine. Her physician emphasizes the importance of slow dose titration over 6-8 weeks. Which of the following is the most serious adverse effect that this slow titration is designed to prevent, and what is the proposed mechanism of this adverse effect?",
+        "options": [
+            "Hepatotoxicity; reactive metabolite formation",
+            "Stevens-Johnson syndrome; immune-mediated hypersensitivity",
+            "Aplastic anemia; bone marrow suppression",
+            "Pancreatitis; free radical generation",
+            "Nephritis; interstitial inflammation"
+        ],
+        "correct": 1,
+        "explanation": "Lamotrigine is associated with Stevens-Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN) in 0.3-0.8% of patients, primarily during the first 2-8 weeks of treatment. The mechanism is immune-mediated (type IV hypersensitivity) rather than dose-dependent. Slow titration (starting at 25mg daily for 2 weeks, then 50mg for 2 weeks) significantly reduces this risk. Concomitant valproate (which increases lamotrigine levels) requires even slower titration (25mg every other day)."
+    },
+    {
+        "id": 37,
+        "question": "A 35-year-old man with chronic neuropathic pain is prescribed gabapentin. He asks his pharmacist how this medication works differently from opioids or NSAIDs. Which of the following best describes the mechanism of action of gabapentin in treating neuropathic pain?",
+        "options": [
+            "Blocks voltage-gated sodium channels; prevents action potential generation",
+            "Binds to alpha-2-delta subunit of voltage-gated calcium channels; reduces neurotransmitter release",
+            "Activates GABAB receptors; increases inhibitory tone",
+            "Antagonizes NMDA receptors; reduces glutamate excitotoxicity",
+            "Inhibits COX-2; reduces prostaglandin synthesis"
+        ],
+        "correct": 1,
+        "explanation": "Gabapentin (and pregabalin) bind to the alpha-2-delta subunit of voltage-gated calcium channels, particularly in the dorsal horn of the spinal cord. This binding reduces calcium influx into presynaptic terminals, decreasing release of excitatory neurotransmitters (glutamate, substance P, CGRP). This mechanism reduces central sensitization and hyperalgesia in neuropathic pain states. Gabapentin has no direct GABAergic effects despite its structural similarity to GABA. It is also used for focal seizures and restless legs syndrome."
+    },
+    {
+        "id": 38,
+        "question": "A 62-year-old man with Parkinson's disease experiences severe motor fluctuations including unpredictable on-off phenomena. His neurologist prescribes apomorphine as a rescue therapy. Which of the following correctly describes the administration route and clinical use of apomorphine, and what premedication is required before its use?",
+        "options": [
+            "Oral tablet taken daily; requires levodopa discontinuation",
+            "Subcutaneous injection for acute off-periods; requires pretreatment with trimethobenzamide",
+            "Intravenous infusion for continuous delivery; requires cardiac monitoring",
+            "Transdermal patch for maintenance; requires no premedication",
+            "Intranasal spray for rapid onset; requires blood pressure monitoring"
+        ],
+        "correct": 1,
+        "explanation": "Apomorphine is a potent non-ergoline dopamine agonist (D1/D2) administered as a subcutaneous injection for acute rescue of unpredictable off-periods in advanced Parkinson's disease. It has rapid onset (5-15 minutes) and short duration (45-60 minutes). Severe nausea and vomiting are common due to D2 agonism in the chemoreceptor trigger zone; pretreatment with trimethobenzamide (or domperidone where available) is required starting 3 days before first dose. Orthostatic hypotension is also a significant adverse effect."
+    },
+    {
+        "id": 39,
+        "question": "A 30-year-old woman with epilepsy is taking valproate for generalized seizures. She is planning to become pregnant and asks about the risks of continuing this medication. Which of the following statements about valproate use during pregnancy is most accurate, and what alternative should be discussed?",
+        "options": [
+            "Valproate is safe in pregnancy; no increased risk of malformations",
+            "Valproate is contraindicated in pregnancy; lamotrigine or levetiracetam are preferred alternatives",
+            "Valproate is safe if folic acid 1 mg is taken daily",
+            "Valproate is preferred in pregnancy due to superior efficacy",
+            "Valproate is safe during first trimester only"
+        ],
+        "correct": 1,
+        "explanation": "Valproate has the highest teratogenic risk among anti-epileptic drugs, including neural tube defects (1-2%), cardiac defects, cleft palate, hypospadias, and reduced IQ with intrauterine exposure. It is contraindicated in pregnancy unless no alternative exists and after discussion of risks. Lamotrigine and levetiracetam have significantly lower malformation rates (2-3% vs 9-11% for valproate) and are preferred for women of childbearing potential. High-dose folic acid (4-5 mg daily) is recommended but does not eliminate risk."
+    },
+    {
+        "id": 40,
+        "question": "Which of the following correctly describes the mechanism of action of selegiline as an adjunctive treatment in Parkinson's disease? A 70-year-old man with early Parkinson's disease is started on selegiline along with levodopa/carbidopa. His daughter asks how this additional medication helps her father's symptoms. The neurologist explains that selegiline works through a different mechanism than levodopa.",
+        "options": [
+            "Inhibits COMT, increasing levodopa half-life",
+            "Inhibits MAO-B, reducing dopamine metabolism in the striatum",
+            "Blocks muscarinic receptors, reducing tremor",
+            "Activates dopamine D2 receptors directly",
+            "Inhibits dopamine reuptake, increasing synaptic dopamine"
+        ],
+        "correct": 1,
+        "explanation": "Selegiline is a selective, irreversible inhibitor of MAO-B, the enzyme responsible for metabolizing dopamine in the striatum. By inhibiting MAO-B, selegiline increases dopamine availability, allowing levodopa doses to be reduced or motor fluctuations to improve. At standard doses (5-10 mg daily), MAO-B selectivity is maintained, avoiding the tyramine interaction risk of non-selective MAOIs. In early Parkinson's, selegiline monotherapy may provide mild symptomatic benefit and possibly slow disease progression (controversial)."
+    },
+
+    {
+        "id": 41,
+        "question": "A 45-year-old woman with chronic migraine is prescribed ergotamine for acute attack treatment. She has a history of Raynaud phenomenon and occasional chest pain. Her pharmacist warns her about a serious adverse effect. Which of the following is an absolute contraindication to ergotamine use, and what is the mechanism that explains this contraindication?",
+        "options": [
+            "Hypertension due to alpha-blockade",
+            "Peripheral and coronary vasospasm due to 5-HT1B agonism",
+            "Hepatotoxicity from reactive metabolites",
+            "Uterine hypertonicity in pregnant women",
+            "Bronchospasm from 5-HT2 receptor activation"
+        ],
+        "correct": 1,
+        "explanation": "Ergotamine is a 5-HT1B/1D receptor agonist and also has alpha-adrenergic antagonist activity. It causes potent vasoconstriction of peripheral and coronary arteries through 5-HT1B receptor activation. Raynaud phenomenon, coronary artery disease, and peripheral vascular disease are absolute contraindications due to risk of ischemia and gangrene."
+    },
+    {
+        "id": 42,
+        "question": "A 68-year-old man with Parkinson's disease has been on levodopa/carbidopa for 7 years. He now experiences disabling peak-dose dyskinesias that affect his face and limbs approximately 90 minutes after each dose. His levodopa dose is already relatively low. Which medication is FDA-approved specifically for levodopa-induced dyskinesia, and what is its primary mechanism of action?",
+        "options": [
+            "Entacapone; COMT inhibition reducing levodopa peaks",
+            "Amantadine; NMDA receptor antagonism in the striatum",
+            "Selegiline; MAO-B inhibition increasing dopamine",
+            "Ropinirole; direct D2 receptor agonism",
+            "Benztropine; muscarinic receptor blockade"
+        ],
+        "correct": 1,
+        "explanation": "Amantadine is the only medication FDA-approved specifically for levodopa-induced dyskinesia. It is a non-competitive NMDA receptor antagonist that reduces glutamatergic overactivity in the striatum, which contributes to dyskinesia pathophysiology. Unlike entacapone (which may worsen dyskinesia), amantadine reduces dyskinesias without worsening parkinsonism."
+    },
+    {
+        "id": 43,
+        "question": "Which of the following best describes the mechanism by which tricyclic antidepressants (TCAs) produce their therapeutic effect in major depressive disorder? This class of medications was developed before SSRIs and remains effective for treatment-resistant depression. However, they have a different side effect profile due to their receptor affinities. Understanding this mechanism helps explain why TCAs are not first-line agents despite similar efficacy to SSRIs.",
+        "options": [
+            "Selective inhibition of serotonin reuptake only",
+            "Non-selective inhibition of norepinephrine and serotonin reuptake",
+            "Reversible inhibition of MAO-A in presynaptic terminals",
+            "Selective inhibition of norepinephrine reuptake only",
+            "Dual inhibition of dopamine and norepinephrine reuptake"
+        ],
+        "correct": 1,
+        "explanation": "TCAs non-selectively inhibit both norepinephrine and serotonin reuptake transporters, increasing both monoamines in the synaptic cleft. They also block histamine H1 receptors (causing sedation and weight gain), muscarinic M1 receptors (causing dry mouth, constipation, urinary retention), and alpha-1 adrenergic receptors (causing orthostatic hypotension). These additional receptor affinities explain their unfavorable side effect profile compared to SSRIs."
+    },
+    {
+        "id": 44,
+        "question": "A 55-year-old man is undergoing elective knee replacement surgery and receives succinylcholine as a neuromuscular blocker during induction. Within minutes, he develops generalized muscle rigidity, hyperthermia (temperature 41°C), tachycardia, and tachypnea. His family history reveals that his brother died during surgery under similar circumstances many years ago. Which condition best explains this life-threatening reaction, and what is the definitive pharmacological treatment?",
+        "options": [
+            "Pseudocholinesterase deficiency; prolonged mechanical ventilation",
+            "Malignant hyperthermia; intravenous dantrolene",
+            "Anaphylactic shock; intramuscular epinephrine",
+            "Neuroleptic malignant syndrome; bromocriptine",
+            "Serotonin syndrome; intravenous cyproheptadine"
+        ],
+        "correct": 1,
+        "explanation": "Malignant hyperthermia is a life-threatening reaction triggered by succinylcholine and volatile anesthetics (halothane, sevoflurane) in genetically susceptible individuals with ryanodine receptor mutations. It causes uncontrolled calcium release from skeletal muscle sarcoplasmic reticulum, leading to muscle rigidity, hypermetabolism, hyperthermia, and rhabdomyolysis. Definitive treatment is dantrolene, a ryanodine receptor antagonist that inhibits calcium release."
+    },
+    {
+        "id": 45,
+        "question": "Which of the following correctly describes the clinical significance of the blood-brain barrier (BBB) in CNS pharmacology? Understanding this barrier is essential for predicting which drugs can treat central nervous system disorders. Various transport mechanisms, including efflux pumps, affect drug penetration into the brain. This knowledge guides drug development and selection for neurologic and psychiatric conditions.",
+        "options": [
+            "Lipid-soluble drugs cross readily; water-soluble drugs require active transport",
+            "All drugs cross the BBB equally due to fenestrated brain capillaries",
+            "P-glycoprotein actively pumps all drugs out of the brain uniformly",
+            "Only drugs administered intrathecally can reach the CNS",
+            "Protein-bound drugs cross more readily than free unbound drugs"
+        ],
+        "correct": 0,
+        "explanation": "The BBB consists of endothelial cells with tight junctions, astrocyte foot processes, and pericytes. Lipid-soluble (lipophilic) drugs cross readily by passive diffusion, while water-soluble drugs require active transport or cannot cross. P-glycoprotein pumps specific drugs (not all) back into blood, contributing to drug-resistant epilepsy. This barrier is why dopamine itself cannot be used to treat Parkinson's disease, but levodopa (a precursor) can cross."
+    },
+    {
+        "id": 46,
+        "question": "A 28-year-old woman with panic disorder is started on paroxetine 20 mg daily for her symptoms. After only 3 days of treatment, she calls her psychiatrist reporting that her anxiety has become much worse than before starting the medication. She describes feeling jittery, restless, and unable to sit still. Her physician explains that this is a known phenomenon with SSRI therapy. Which mechanism best explains this initial worsening of anxiety, and what is the appropriate management strategy?",
+        "options": [
+            "Serotonin syndrome from excessive 5-HT2A activation; discontinue medication immediately",
+            "Initial 5-HT1A autoreceptor activation causing decreased serotonin firing; start at lower dose or add benzodiazepine",
+            "Dopamine D2 receptor blockade causing akathisia; switch to another SSRI",
+            "Norepinephrine reuptake causing sympathetic activation; add propranolol",
+            "Histamine H1 receptor blockade causing sedation rebound; take medication at bedtime"
+        ],
+        "correct": 1,
+        "explanation": "SSRIs initially increase serotonin at somatodendritic 5-HT1A autoreceptors in the raphe nuclei, which paradoxically decreases serotonin neuron firing (negative feedback) before desensitization occurs. This causes initial jitteriness, anxiety, and restlessness in some patients. Management includes starting at a very low dose, slow dose titration, and temporary adjunctive benzodiazepine use during the first 2-4 weeks until autoreceptors desensitize. This phenomenon is more common with paroxetine and fluoxetine."
+    },
+    {
+        "id": 47,
+        "question": "A 50-year-old man with painful diabetic neuropathy has tried gabapentin with partial response but significant sedation. His neurologist prescribes duloxetine instead. He asks how this new medication works differently from gabapentin. Which of the following correctly describes the mechanism of action of duloxetine in treating neuropathic pain, and what other condition is it FDA-approved for?",
+        "options": [
+            "Blocks voltage-gated sodium channels; epilepsy",
+            "Inhibits GABA reuptake; anxiety disorders",
+            "Blocks NMDA receptors; Alzheimer's disease",
+            "Inhibits serotonin and norepinephrine reuptake; generalized anxiety disorder",
+            "Binds alpha-2-delta calcium channels; fibromyalgia"
+        ],
+        "correct": 3,
+        "explanation": "Duloxetine is a potent serotonin and norepinephrine reuptake inhibitor (SNRI) that increases both monoamines in descending pain inhibitory pathways from the brainstem to the spinal cord, reducing neuropathic pain transmission. Unlike gabapentin (which binds alpha-2-delta calcium channels), duloxetine works through monoaminergic mechanisms. It is FDA-approved for diabetic peripheral neuropathy, fibromyalgia, chronic musculoskeletal pain, generalized anxiety disorder, and major depressive disorder."
+    },
+    {
+        "id": 48,
+        "question": "A 25-year-old man with epilepsy has been well-controlled on phenytoin monotherapy for 4 years. During a routine follow-up, he reports progressive bone pain in his legs and lower back. Laboratory studies reveal hypocalcemia, elevated alkaline phosphatase, and low 25-hydroxyvitamin D levels. His phenytoin level is within therapeutic range. Which mechanism best explains this adverse effect, and what supplementation is recommended?",
+        "options": [
+            "Phenytoin inhibits intestinal calcium absorption; add calcium carbonate",
+            "Phenytoin induces CYP450 enzymes that metabolize vitamin D; add vitamin D and calcium",
+            "Phenytoin increases renal calcium excretion; add thiazide diuretic",
+            "Phenytoin causes secondary hyperparathyroidism; add bisphosphonate",
+            "Phenytoin binds dietary calcium; separate from meals"
+        ],
+        "correct": 1,
+        "explanation": "Phenytoin and other CYP450-inducing anti-epileptics (carbamazepine, phenobarbital) increase metabolism of vitamin D to inactive metabolites, leading to vitamin D deficiency. This causes decreased intestinal calcium absorption, hypocalcemia, secondary hyperparathyroidism, and increased bone turnover (osteomalacia in adults, rickets in children). Patients on long-term phenytoin should receive vitamin D (800-2000 IU daily) and calcium supplementation. Routine monitoring of 25-hydroxyvitamin D is recommended."
+    },
+    {
+        "id": 49,
+        "question": "Which of the following correctly describes the pharmacological basis for combining carbidopa with levodopa in the treatment of Parkinson's disease? Carbidopa is always given with levodopa in commercial preparations such as Sinemet. Understanding this combination is essential for proper prescribing. Patients sometimes ask why they cannot take levodopa alone to save money or reduce pill burden.",
+        "options": [
+            "Carbidopa is a dopamine agonist that provides synergistic effects",
+            "Carbidopa is a peripheral decarboxylase inhibitor that prevents peripheral conversion of levodopa",
+            "Carbidopa is a COMT inhibitor that extends levodopa half-life",
+            "Carbidopa is an MAO-B inhibitor that prevents dopamine breakdown",
+            "Carbidopa is an anticholinergic that reduces tremor"
+        ],
+        "correct": 1,
+        "explanation": "Carbidopa is a peripheral decarboxylase inhibitor that does not cross the blood-brain barrier. It inhibits aromatic L-amino acid decarboxylase (AAAD) in the gut and peripheral tissues, preventing conversion of levodopa to dopamine outside the CNS. Without carbidopa, only 1% of oral levodopa reaches the brain, and peripheral dopamine causes nausea, vomiting, and hypotension. Carbidopa increases central levodopa bioavailability by 4-5 fold and reduces peripheral side effects dramatically. It has no intrinsic anti-parkinsonian activity."
+    },
+    {
+        "id": 50,
+        "question": "A 42-year-old woman with trigeminal neuralgia has failed carbamazepine due to intolerable dizziness and hyponatremia. Her neurologist prescribes oxcarbazepine as an alternative. She asks how this medication is different from carbamazepine. Which of the following correctly describes a key pharmacological difference between oxcarbazepine and carbamazepine that may explain its better tolerability profile?",
+        "options": [
+            "Oxcarbazepine does not require dose adjustment in renal failure",
+            "Oxcarbazepine has no active metabolite and fewer drug interactions",
+            "Oxcarbazepine is more potent and requires lower doses",
+            "Oxcarbazepine is a prodrug with 100% oral bioavailability",
+            "Oxcarbazepine does not block sodium channels"
+        ],
+        "correct": 1,
+        "explanation": "Oxcarbazepine is a structural analogue of carbamazepine with a similar mechanism (sodium channel blockade) but different metabolism. It undergoes rapid reduction to its active metabolite (monohydroxy derivative, MHD) without forming the toxic epoxide metabolite that contributes to carbamazepine's adverse effects. Oxcarbazepine is a weaker inducer of CYP450 enzymes, resulting in fewer drug interactions. It is generally better tolerated with lower rates of hyponatremia, rash, and hematologic adverse effects. However, cross-hypersensitivity with carbamazepine occurs in approximately 25% of patients."
+    },
+
+
+    {
+        "id": 51,
+        "question": "A 62-year-old man with Parkinson's disease has been on levodopa/carbidopa for 6 years. He reports that his medication now wears off after only 2 hours instead of the previous 4-5 hours. His rigidity and bradykinesia return predictably before each dose is due. He also experiences involuntary writhing movements of his face and limbs that peak about 90 minutes after taking his medication. Which pharmacologic strategy would most effectively address the wearing-off phenomenon without worsening his dyskinesia?",
+        "options": [
+            "Increase levodopa dose by 50 percent",
+            "Add entacapone to his regimen",
+            "Switch to ropinirole monotherapy",
+            "Add benztropine for tremor",
+            "Discontinue carbidopa component"
+        ],
+        "correct": 1,
+        "explanation": "Entacapone is a COMT inhibitor that extends levodopa plasma half-life by preventing peripheral metabolism to 3-OMD. Unlike increasing levodopa dose which raises peak concentration and worsens dyskinesias, entacapone prolongs duration without increasing peak levels, reducing off-time by 1-2 hours daily. Wearing-off phenomenon results from progressive loss of nigrostriatal terminals reducing presynaptic storage capacity."
+    },
+    {
+        "id": 52,
+        "question": "A 35-year-old woman with generalized tonic-clonic seizures has been seizure-free on phenytoin for 3 years. During a routine visit, she reports that her gums have progressively enlarged and now bleed easily when brushing. She has also noticed unwanted hair growth on her face and chest. Her serum phenytoin level is 15 mcg/mL (therapeutic range 10-20). What is the most appropriate management approach for these adverse effects?",
+        "options": [
+            "Reduce dose to achieve subtherapeutic levels",
+            "Continue current dose; effects are dose-independent",
+            "Add folic acid supplementation daily",
+            "Add calcium channel blocker for gums",
+            "Discontinue phenytoin and switch to alternative"
+        ],
+        "correct": 4,
+        "explanation": "Gingival hyperplasia, hirsutism, and facial coarsening are dose-independent adverse effects of chronic phenytoin use that do not correlate with serum levels. These effects result from phenytoin-induced fibroblast proliferation and follicular stimulation, and they do not resolve with dose reduction. Since the patient is seizure-free, switching to an alternative anti-epileptic like lamotrigine or levetiracetam should be considered if effects are unacceptable."
+    },
+    {
+        "id": 53,
+        "question": "Which of the following correctly describes the mechanism of action of benzodiazepines at the cellular level? Benzodiazepines are widely prescribed for anxiety, insomnia, and seizure disorders. Unlike barbiturates, they have a wider therapeutic index and are safer in overdose. Understanding their precise mechanism helps explain why flumazenil can rapidly reverse their effects.",
+        "options": [
+            "Direct opening of chloride channels",
+            "Positive allosteric modulation of GABAA receptors",
+            "Antagonism of NMDA receptors",
+            "Inhibition of voltage-gated calcium channels",
+            "Activation of alpha-2 adrenergic receptors"
+        ],
+        "correct": 1,
+        "explanation": "Benzodiazepines are positive allosteric modulators of GABAA receptors. They bind at the interface of alpha and gamma subunits, distinct from the GABA binding site, and increase GABA's affinity for the receptor, enhancing the frequency of chloride channel opening. Flumazenil is a competitive antagonist that reverses benzodiazepine effects. Barbiturates increase the duration (not frequency) of channel opening and have direct GABA-mimetic effects, making them more dangerous in overdose."
+    },
+    {
+        "id": 54,
+        "question": "A 55-year-old man with alcohol use disorder is brought to the emergency department with confusion, ataxia, and nystagmus. His family reports heavy drinking for decades and poor nutrition. He is diagnosed with Wernicke encephalopathy. Which vitamin deficiency is responsible for this condition, and what is the correct immediate treatment to prevent progression to Korsakoff syndrome?",
+        "options": [
+            "Niacin deficiency; oral niacin",
+            "Thiamine deficiency; intravenous thiamine",
+            "Cobalamin deficiency; intramuscular cobalamin",
+            "Pyridoxine deficiency; oral pyridoxine",
+            "Riboflavin deficiency; intravenous riboflavin"
+        ],
+        "correct": 1,
+        "explanation": "Wernicke encephalopathy results from thiamine (vitamin B1) deficiency, most commonly in alcohol use disorder. Treatment is intravenous thiamine 500 mg three times daily for 3-5 days. It is critical to administer thiamine BEFORE any glucose, as glucose loading can precipitate acute Wernicke by utilizing remaining thiamine stores. Untreated, approximately 80 percent of patients progress to Korsakoff syndrome with irreversible anterograde amnesia and confabulation."
+    },
+    {
+        "id": 55,
+        "question": "Which of the following best describes the mechanism by which valproate produces its anti-epileptic effects? Valproate is a broad-spectrum anti-epileptic drug effective against multiple seizure types including generalized tonic-clonic, absence, and myoclonic seizures. Unlike phenytoin or carbamazepine, it works through multiple mechanisms. This pleiotropic effect explains its broad clinical utility.",
+        "options": [
+            "Selective sodium channel blockade only",
+            "Selective T-type calcium channel blockade only",
+            "GABA transaminase inhibition and sodium channel blockade",
+            "Selective AMPA receptor antagonism only",
+            "Carbonic anhydrase inhibition only"
+        ],
+        "correct": 2,
+        "explanation": "Valproate has multiple mechanisms: it inhibits GABA transaminase (increasing brain GABA levels), blocks voltage-gated sodium channels, and reduces T-type calcium currents. This broad mechanism explains its efficacy across many seizure types. Valproate also inhibits histone deacetylase (HDAC), which may contribute to its teratogenic effects. Common adverse effects include weight gain, alopecia, tremor, and hepatotoxicity. Women of childbearing potential should avoid valproate due to high teratogenic risk."
+    },
+    {
+        "id": 56,
+        "question": "A 30-year-old woman with chronic migraine (16 headache days per month) has failed prophylactic trials of propranolol, topiramate, and amitriptyline. Her neurologist prescribes galcanezumab, a monoclonal antibody targeting the CGRP pathway. She asks how this medication works differently from the oral medications she has tried. Which of the following correctly describes the mechanism of galcanezumab?",
+        "options": [
+            "5-HT1B/1D receptor agonism causing vasoconstriction",
+            "CGRP receptor antagonism on trigeminal nerve",
+            "Monoclonal antibody that binds to CGRP ligand",
+            "Voltage-gated calcium channel blockade",
+            "Beta-adrenergic receptor blockade"
+        ],
+        "correct": 2,
+        "explanation": "Galcanezumab is a humanized monoclonal antibody that binds directly to the CGRP ligand, preventing its interaction with CGRP receptors. This reduces CGRP-mediated vasodilation and neurogenic inflammation involved in migraine pathogenesis. Unlike erenumab (which targets the CGRP receptor), galcanezumab targets the ligand itself. It is administered subcutaneously once monthly for migraine prevention, not for acute attack treatment. Common side effects include injection site reactions and constipation."
+    },
+    {
+        "id": 57,
+        "question": "A 45-year-old woman with bipolar I disorder has been stable on lithium carbonate for 2 years. She presents to the emergency department with nausea, vomiting, coarse tremor, ataxia, and confusion. Her lithium level is 2.2 mEq/L (therapeutic 0.6-1.2). She reports starting ibuprofen 600 mg three times daily for menstrual cramps one week ago. Which pharmacokinetic mechanism best explains her lithium toxicity?",
+        "options": [
+            "Increased intestinal lithium absorption",
+            "NSAID-induced reduction in glomerular filtration rate",
+            "Displacement of lithium from plasma proteins",
+            "Induction of toxic lithium metabolite",
+            "Increased distal tubular lithium reabsorption"
+        ],
+        "correct": 1,
+        "explanation": "NSAIDs like ibuprofen inhibit renal prostaglandin synthesis, which normally maintains afferent arteriolar vasodilation and renal perfusion. This reduces glomerular filtration rate, decreasing lithium clearance since 95 percent of lithium is excreted unchanged by the kidneys. Unlike thiazide diuretics which increase distal tubular lithium reabsorption, NSAIDs act primarily through hemodynamic mechanisms. Treatment includes drug cessation, IV normal saline, and hemodialysis for severe toxicity."
+    },
+    {
+        "id": 58,
+        "question": "A 68-year-old man with chronic insomnia has been taking zolpidem 10 mg nightly for 2 years. His physician recently increased his dose to 12.5 mg extended-release due to perceived tolerance. One morning, his wife reports that he got out of bed around 2 AM, dressed himself, drove his car, and had a minor accident. He has absolutely no memory of this event. Which property of zolpidem explains this serious adverse effect?",
+        "options": [
+            "Barbiturate-like withdrawal causing excitation",
+            "Selective alpha-1 GABAA receptor binding",
+            "Anticholinergic activity causing delirium",
+            "Melatonin receptor antagonism",
+            "Orexin receptor activation"
+        ],
+        "correct": 1,
+        "explanation": "Zolpidem selectively binds to GABAA receptors containing the alpha-1 subunit, which are concentrated in areas mediating sedation. At higher doses (12.5 mg extended-release), it can cause complex sleep-related behaviors including sleepwalking, sleep-driving, sleep-eating, and amnesia for the events. This occurs because the drug induces a dissociated state where wakefulness and sleep coexist. Immediate discontinuation is required, and the FDA mandates a boxed warning for these complex sleep behaviors."
+    },
+    {
+        "id": 59,
+        "question": "Which of the following correctly describes the mechanism of action of sumatriptan in the acute treatment of migraine headaches? Sumatriptan is considered first-line therapy for moderate-to-severe migraine attacks. It is available in multiple formulations including oral, subcutaneous, and intranasal preparations. Unlike preventive migraine medications, sumatriptan is taken only when a migraine occurs and is not used for daily prophylaxis. Certain cardiovascular conditions are absolute contraindications to its use.",
+        "options": [
+            "Non-selective beta-adrenergic receptor blockade",
+            "Selective 5-HT1B and 5-HT1D receptor agonism",
+            "CGRP receptor antagonism on trigeminal nerves",
+            "Dopamine D2 receptor blockade",
+            "COX-2 selective inhibition"
+        ],
+        "correct": 1,
+        "explanation": "Sumatriptan is a selective 5-HT1B/1D receptor agonist. 5-HT1B agonism constricts dilated cerebral arteries (particularly the middle meningeal artery), reducing the vasodilation component of migraine pain. 5-HT1D agonism inhibits CGRP release from trigeminal nerve terminals, reducing neurogenic inflammation. Sumatriptan is contraindicated in coronary artery disease, uncontrolled hypertension, and hemiplegic migraine due to risk of vasospasm. Subcutaneous route provides the fastest onset of action."
+    },
+    {
+        "id": 60,
+        "question": "A 62-year-old man with essential tremor has been prescribed propranolol for symptom control. He has a known history of mild intermittent asthma but reports that his asthma is well-controlled with occasional use of his rescue inhaler. His physician is concerned about the safety of propranolol given his asthma history. Which statement regarding the use of propranolol in this patient is most accurate?",
+        "options": [
+            "Propranolol is safe at low doses for tremor",
+            "Propranolol is contraindicated; use cardioselective beta-blocker",
+            "Propranolol can be used with concurrent beta-2 agonist",
+            "Propranolol is safe with long-acting formulation",
+            "Propranolol requires baseline spirometry only"
+        ],
+        "correct": 1,
+        "explanation": "Propranolol is a non-selective beta-blocker that blocks both beta-1 (cardiac) and beta-2 (bronchial) receptors. Beta-2 blockade causes bronchoconstriction, which is dangerous in any patient with asthma regardless of disease severity or control. Non-selective beta-blockers are absolutely contraindicated in asthma. For essential tremor in asthmatics, cardioselective beta-1 blockers (metoprolol, atenolol) are preferred. Alternative treatments include primidone, topiramate, or gabapentin."
+    },
+
+
+    {
+        "id": 61,
+        "question": "A 58-year-old man with major depressive disorder has failed trials of fluoxetine, sertraline, and venlafaxine. His psychiatrist prescribes phenelzine, an irreversible MAOI. Three weeks into treatment, he presents to the emergency department with severe occipital headache, palpitations, and nausea. His blood pressure is 210/115 mmHg. He admits to eating aged cheddar cheese at a party last night. What is the mechanism of this reaction, and why does it occur specifically with this class of antidepressants?",
+        "options": [
+            "Serotonin syndrome from 5-HT2A activation",
+            "Tyramine-induced norepinephrine release due to MAO-A inhibition",
+            "Anticholinergic toxicity from muscarinic blockade",
+            "Dopamine supersensitivity from D2 blockade",
+            "Idiosyncratic drug-induced vasculitis"
+        ],
+        "correct": 1,
+        "explanation": "Phenelzine inhibits gut MAO-A, preventing dietary tyramine breakdown. Absorbed tyramine enters adrenergic neurons and displaces norepinephrine from vesicles, causing massive sympathetic release and hypertensive crisis. This reaction is specific to MAOIs because SSRIs and SNRIs do not affect MAO enzymes. Treatment includes IV phentolamine or nitroprusside; beta-blockers are contraindicated as they cause unopposed alpha-mediated vasoconstriction."
+    },
+    {
+        "id": 62,
+        "question": "Which of the following best describes the mechanism by which selective serotonin reuptake inhibitors (SSRIs) produce their therapeutic effect in major depressive disorder? SSRIs are first-line pharmacotherapy for depression and anxiety disorders. Unlike older antidepressants, they have a more favorable side effect profile. However, their therapeutic effect typically requires 2-6 weeks to develop despite immediate transporter blockade. Understanding this delay helps clinicians set appropriate patient expectations.",
+        "options": [
+            "Immediate increase in synaptic serotonin causes rapid mood improvement",
+            "Blockade of presynaptic serotonin transporters with downstream 5-HT1A autoreceptor desensitization",
+            "Inhibition of MAO-A leading to increased all monoamines",
+            "Antagonism of presynaptic alpha-2 autoreceptors increasing norepinephrine release",
+            "Blockade of postsynaptic 5-HT2A receptors only"
+        ],
+        "correct": 1,
+        "explanation": "SSRIs inhibit the serotonin transporter (SERT), increasing synaptic serotonin within hours. However, therapeutic response requires 2-6 weeks because clinical improvement depends on downstream adaptive changes, particularly desensitization of somatodendritic 5-HT1A autoreceptors in the raphe nuclei. This desensitization reduces negative feedback, permitting sustained serotonin release. Other adaptations include downregulation of postsynaptic 5-HT2A receptors and increased BDNF expression."
+    },
+    {
+        "id": 63,
+        "question": "A 35-year-old woman with chronic migraine is prescribed topiramate for prevention. After 4 weeks of treatment, she reports tingling sensations in her fingers and around her mouth, weight loss of 4 kg, and difficulty finding words. Her neurologist explains that these are expected adverse effects. Which of the following correctly describes the mechanism responsible for the paresthesias (tingling) caused by topiramate?",
+        "options": [
+            "Voltage-gated sodium channel blockade",
+            "Carbonic anhydrase inhibition causing metabolic acidosis",
+            "GABA potentiation causing peripheral nerve hyperpolarization",
+            "AMPA receptor antagonism reducing glutamate",
+            "Calcium channel blockade impairing neurotransmitter release"
+        ],
+        "correct": 1,
+        "explanation": "Topiramate is a carbonic anhydrase inhibitor, similar to acetazolamide. This causes mild metabolic acidosis (reduced serum bicarbonate), which alters neuronal membrane excitability and produces paresthesias of the extremities and perioral region. This adverse effect is dose-dependent and often resolves with continued therapy or dose reduction. Other carbonic anhydrase-related side effects include kidney stones (due to hypercalciuria) and taste alterations."
+    },
+    {
+        "id": 64,
+        "question": "A 28-year-old woman with absence seizures (petit mal) is started on ethosuximide. She asks her neurologist how this medication works differently from other anti-epileptic drugs she has heard about. Which of the following correctly describes the mechanism of action of ethosuximide, and why is it specifically effective for absence seizures rather than generalized tonic-clonic seizures?",
+        "options": [
+            "Blocks voltage-gated sodium channels; effective for all seizure types",
+            "Blocks T-type calcium channels in thalamic relay neurons",
+            "Enhances GABA-A receptor activity throughout the brain",
+            "Blocks AMPA/kainate receptors in cortex",
+            "Inhibits carbonic anhydrase in choroid plexus"
+        ],
+        "correct": 1,
+        "explanation": "Ethosuximide selectively blocks T-type calcium channels in thalamic relay neurons, which are responsible for generating the spike-and-wave discharges characteristic of absence seizures. T-type channels mediate burst firing in thalamocortical circuits. Unlike sodium channel blockers (phenytoin, carbamazepine), ethosuximide is ineffective for tonic-clonic or focal seizures because those seizure types involve different pathophysiological mechanisms involving sodium channel-mediated rapid firing."
+    },
+    {
+        "id": 65,
+        "question": "A 68-year-old man with Parkinson's disease has been on levodopa/carbidopa for 5 years with good response. He now develops new-onset confusion, vivid nightmares, and visual hallucinations of people who are not there. His neurologist suspects drug-induced psychosis. Which medication is most appropriate to treat psychosis in this patient, and what property makes it preferred over typical antipsychotics like haloperidol?",
+        "options": [
+            "Quetiapine; minimal D2 blockade and no parkinsonism worsening",
+            "Risperidone; high D2 affinity with better efficacy",
+            "Olanzapine; dual D2/5-HT2 blockade with metabolic benefits",
+            "Haloperidol; potent D2 antagonist with minimal sedation",
+            "Aripiprazole; partial D2 agonist with mood stabilization"
+        ],
+        "correct": 0,
+        "explanation": "Quetiapine and clozapine are preferred antipsychotics for Parkinson's disease psychosis because they have minimal D2 receptor occupancy at therapeutic doses, thus not worsening motor symptoms. Typical antipsychotics like haloperidol and high-potency atypicals like risperidone block D2 receptors and can severely worsen parkinsonism. Clozapine is most effective but requires CBC monitoring for agranulocytosis; quetiapine is used first-line due to better safety profile. Pimavanserin is a newer selective serotonin inverse agonist approved specifically for Parkinson's disease psychosis."
+    },
+    {
+        "id": 66,
+        "question": "Which of the following correctly describes the mechanism of action of local anesthetics like lidocaine? Local anesthetics are used for infiltration, nerve blocks, spinal anesthesia, and topical anesthesia. They are often combined with epinephrine to prolong their duration of action. Understanding their mechanism helps explain why they are ineffective in infected or acidic tissues. This knowledge guides clinical use in various procedures and settings.",
+        "options": [
+            "Block voltage-gated potassium channels inside the nerve",
+            "Block voltage-gated sodium channels from the intracellular side",
+            "Enhance GABAA receptor activity throughout the CNS",
+            "Block voltage-gated calcium channels at presynaptic terminals",
+            "Antagonize NMDA receptors in the spinal cord"
+        ],
+        "correct": 1,
+        "explanation": "Local anesthetics in their uncharged base form cross the nerve membrane, then become charged and bind to the intracellular portion of voltage-gated sodium channels, preventing depolarization. They are weaker bases (pKa 7.5-9) and work poorly in infected or acidic tissues because more drug remains ionized and cannot penetrate the membrane. Epinephrine causes vasoconstriction, reducing systemic absorption and prolonging duration of action."
+    },
+    {
+        "id": 67,
+        "question": "A 30-year-old man with a history of opioid use disorder presents to a medication-assisted treatment clinic seeking help. His provider explains the options for long-term management, including methadone and buprenorphine. Which statement correctly differentiates buprenorphine from methadone in terms of its pharmacological properties and clinical advantages for office-based treatment of opioid use disorder?",
+        "options": [
+            "Buprenorphine is a full mu agonist with no ceiling effect",
+            "Buprenorphine is a partial mu agonist with a ceiling effect on respiratory depression",
+            "Buprenorphine has no withdrawal syndrome upon discontinuation",
+            "Buprenorphine is only available orally, methadone only injectable",
+            "Buprenorphine has higher abuse potential than methadone"
+        ],
+        "correct": 1,
+        "explanation": "Buprenorphine is a partial mu-opioid receptor agonist with a ceiling effect on respiratory depression and euphoria, making it safer in overdose and reducing abuse potential. Methadone is a full mu agonist with no ceiling effect, requiring strict monitoring due to QT prolongation and overdose risk. Buprenorphine's partial agonist property allows office-based prescribing (DATA 2000 waiver), unlike methadone which requires specialized federally-regulated clinics. Buprenorphine also has higher receptor affinity, precipitating withdrawal if given too soon after a full agonist."
+    },
+    {
+        "id": 68,
+        "question": "A 45-year-old woman is scheduled for a minor surgical procedure and receives lidocaine with epinephrine for local anesthesia. Her dentist explains that epinephrine is added to prolong the anesthetic effect. Which of the following correctly describes the mechanism by which epinephrine extends the duration of lidocaine, and what is an additional benefit of adding epinephrine?",
+        "options": [
+            "Epinephrine causes vasodilation; increases lidocaine absorption",
+            "Epinephrine causes vasoconstriction; reduces systemic toxicity risk",
+            "Epinephrine directly blocks sodium channels; adds anesthetic effect",
+            "Epinephrine binds to lidocaine; prevents tissue metabolism",
+            "Epinephrine increases nerve penetration; faster onset"
+        ],
+        "correct": 1,
+        "explanation": "Epinephrine is an alpha-1 adrenergic agonist that causes potent local vasoconstriction, reducing blood flow to the injection site. This decreases systemic absorption of lidocaine, prolonging its duration of action by keeping it at the nerve site longer. Reduced absorption also lowers peak plasma levels, decreasing the risk of systemic toxicity (CNS excitation followed by cardiovascular depression). Epinephrine also provides hemostasis, reducing bleeding at the surgical site."
+    },
+    {
+        "id": 69,
+        "question": "Which of the following correctly describes the mechanism of action of propofol, a commonly used intravenous anesthetic agent? Propofol is preferred for induction and maintenance of general anesthesia due to its rapid onset and quick recovery profile. Unlike barbiturates or benzodiazepines, it has antiemetic properties and causes less hangover. Understanding its mechanism helps anesthesiologists choose appropriate agents for different clinical situations, including ambulatory surgery where rapid awakening is desired.",
+        "options": [
+            "NMDA receptor antagonism with rapid redistribution",
+            "Positive allosteric modulation of GABAA receptors with rapid redistribution and metabolism",
+            "Alpha-2 adrenergic agonism causing sedation and analgesia",
+            "Dopamine D2 receptor antagonism with antiemetic effects",
+            "Voltage-gated sodium channel blockade in the brainstem"
+        ],
+        "correct": 1,
+        "explanation": "Propofol is a positive allosteric modulator of GABAA receptors (similar to barbiturates but with different binding site). Its major advantage is ultra-short duration due to rapid redistribution from brain to peripheral tissues (redistribution half-life 2-4 minutes) and rapid hepatic metabolism. This allows quick awakening (5-10 minutes) even after prolonged infusion, making it ideal for ambulatory surgery. Unlike barbiturates, propofol has antiemetic properties and less post-operative hangover. Pain on injection is a common adverse effect."
+    },
+    {
+        "id": 70,
+        "question": "A 55-year-old man with cirrhosis and large esophageal varices presents with acute hematemesis. Emergent endoscopy confirms active bleeding from esophageal varices. His blood pressure is 85/55 mmHg and heart rate is 125 bpm. Which two interventions are considered first-line for acute variceal hemorrhage, and what is the mechanism of action of the pharmacologic agent used? Although this question relates to cirrhosis management, understanding the pharmacology of splanchnic vasoconstrictors is essential for the pharmacology curriculum.",
+        "options": [
+            "Octreotide and endoscopic band ligation; octreotide causes splanchnic vasoconstriction",
+            "Propranolol and balloon tamponade; propranolol reduces portal pressure",
+            "Vasopressin and endoscopic sclerotherapy; vasopressin causes coronary vasoconstriction",
+            "Terlipressin and TIPS; terlipressin is a vasopressin analogue",
+            "Tranexamic acid and band ligation; tranexamic acid promotes clotting"
+        ],
+        "correct": 0,
+        "explanation": "Octreotide is a somatostatin analogue that causes splanchnic vasoconstriction and reduces portal pressure by inhibiting release of vasodilatory hormones (glucagon, VIP, substance P). Endoscopic variceal band ligation (EVL) is the mechanical intervention of choice. Octreotide is preferred over vasopressin due to better safety profile (no cardiac or mesenteric ischemia). Terlipressin (vasopressin analogue) is used in some countries but not FDA-approved in the US. Propranolol is used for primary prophylaxis, not acute bleeding."
+    },
+
+
+
+    {
+        "id": 71,
+        "question": "A 42-year-old woman with treatment-resistant depression has failed adequate trials of two SSRIs and one SNRI. Her psychiatrist prescribes phenelzine, an irreversible MAOI. She asks about dietary restrictions and is told to avoid tyramine-rich foods. Which of the following foods is highest in tyramine and must be strictly avoided, and what is the mechanism that makes this interaction dangerous?",
+        "options": [
+            "Fresh fruits; causes serotonin syndrome",
+            "Aged cheeses and cured meats; causes hypertensive crisis",
+            "Chocolate and coffee; causes cardiac arrhythmias",
+            "Leafy green vegetables; causes vitamin K antagonism",
+            "Grapefruit juice; causes CYP3A4 inhibition"
+        ],
+        "correct": 1,
+        "explanation": "Aged cheeses (cheddar, blue cheese, Parmesan), cured meats (salami, pepperoni, summer sausage), fermented products (sauerkraut, soy sauce, miso), red wine, and yeast extracts (Marmite, Vegemite) contain high levels of tyramine. MAOIs inhibit gut MAO-A, preventing tyramine breakdown, which then enters adrenergic neurons and displaces norepinephrine, causing hypertensive crisis (severe headache, hypertension, possible intracerebral hemorrhage). Patients must maintain lifelong avoidance of these foods."
+    },
+    {
+        "id": 72,
+        "question": "Which of the following correctly describes the mechanism by which carbamazepine produces its anti-epileptic effects? Carbamazepine is a first-line agent for focal seizures and trigeminal neuralgia. It is also used as a mood stabilizer in bipolar disorder. However, it has significant drug interaction potential due to its effects on hepatic enzymes. Understanding its mechanism and pharmacokinetic properties helps clinicians manage polypharmacy safely.",
+        "options": [
+            "Enhances GABA activity; inhibits CYP450 enzymes",
+            "Blocks voltage-gated sodium channels; induces CYP450 enzymes",
+            "Blocks T-type calcium channels; no significant interactions",
+            "Enhances chloride channel opening; inhibits glucuronidation",
+            "Blocks AMPA receptors; induces UDP-glucuronosyltransferase"
+        ],
+        "correct": 1,
+        "explanation": "Carbamazepine blocks voltage-gated sodium channels in their inactivated state, preventing repetitive neuronal firing. It is a potent inducer of CYP3A4, CYP2C9, and CYP2C19, reducing levels of oral contraceptives, warfarin, phenytoin, valproate, and many other drugs. Autoinduction also leads to decreased carbamazepine levels over the first 3-4 weeks of therapy, requiring dose adjustment. Common adverse effects include diplopia, ataxia, dizziness, and hyponatremia from SIADH."
+    },
+    {
+        "id": 73,
+        "question": "A 28-year-old woman with generalized tonic-clonic seizures is well-controlled on lamotrigine monotherapy. She is planning to become pregnant and asks her neurologist about the safety of continuing this medication during pregnancy. Which of the following statements about lamotrigine use during pregnancy is most accurate, and what pharmacokinetic change occurs during pregnancy that requires monitoring?",
+        "options": [
+            "Lamotrigine is highly teratogenic; must be discontinued before pregnancy",
+            "Lamotrigine clearance increases during pregnancy; dose adjustment often needed",
+            "Lamotrigine is safe; no monitoring or dose adjustment required",
+            "Lamotrigine causes neural tube defects; add high-dose folate",
+            "Lamotrigine clearance decreases during pregnancy; reduce dose"
+        ],
+        "correct": 1,
+        "explanation": "Lamotrigine is one of the preferred anti-epileptic drugs during pregnancy due to its relatively low teratogenic risk (major malformation rate approximately 2-3 percent). However, pregnancy induces glucuronidation (UGT1A4), increasing lamotrigine clearance by 50-150 percent, which can lead to subtherapeutic levels and breakthrough seizures. Therapeutic drug monitoring is recommended, with dose adjustments typically required during pregnancy. After delivery, clearance returns to baseline, requiring dose reduction to prevent toxicity."
+    },
+    {
+        "id": 74,
+        "question": "A 35-year-old man with chronic cluster headache is started on verapamil for prophylaxis. His neurologist orders a baseline electrocardiogram (ECG) before initiating therapy. Which of the following correctly describes the mechanism of action of verapamil in cluster headache prevention, and what ECG parameter must be monitored during therapy to prevent a serious cardiac adverse effect?",
+        "options": [
+            "Blocks T-type calcium channels; monitor QT interval",
+            "Blocks L-type calcium channels; monitor PR interval for heart block",
+            "Blocks N-type calcium channels; monitor QRS duration",
+            "Blocks sodium channels; monitor heart rate only",
+            "Blocks potassium channels; monitor U waves"
+        ],
+        "correct": 1,
+        "explanation": "Verapamil is an L-type calcium channel blocker. In cluster headache prophylaxis, it is thought to act on hypothalamic calcium channels (the hypothalamus is the circadian pacemaker implicated in cluster periodicity) and on cerebral vascular smooth muscle. Verapamil slows AV conduction and can cause first-degree AV block (PR interval prolongation). Baseline and follow-up ECGs are essential; PR interval exceeding 0.20 seconds or development of heart block requires dose adjustment or discontinuation."
+    },
+    {
+        "id": 75,
+        "question": "Which of the following correctly describes the mechanism by which lithium produces its mood-stabilizing effects in bipolar disorder? Lithium is the gold standard for long-term maintenance therapy in bipolar disorder. Despite decades of use, its precise mechanism remains incompletely understood. It has a narrow therapeutic index and requires regular monitoring. Several hypotheses have been proposed to explain its effects on mood regulation.",
+        "options": [
+            "Blockade of dopamine D2 receptors in mesolimbic pathway",
+            "Inhibition of inositol monophosphatase and glycogen synthase kinase-3 beta (GSK-3β)",
+            "Positive allosteric modulation of GABAA receptors",
+            "Selective serotonin reuptake inhibition",
+            "Blockade of voltage-gated sodium channels"
+        ],
+        "correct": 1,
+        "explanation": "Lithium inhibits inositol monophosphatase, depleting inositol and disrupting the phosphatidylinositol second messenger system. It also inhibits glycogen synthase kinase-3 beta (GSK-3β), a key regulator of circadian rhythms, neuroplasticity, and cell survival. These actions may explain its mood-stabilizing effects. Lithium has a narrow therapeutic index (0.6-1.2 mEq/L); toxicity occurs above 1.5 mEq/L with symptoms including tremor, ataxia, confusion, and nephrogenic diabetes insipidus. Regular monitoring of serum levels, thyroid function, and renal function is required."
+    },
+    {
+        "id": 76,
+        "question": "A 58-year-old man with Parkinson's disease has been on levodopa/carbidopa for 6 years. He now develops sudden, unpredictable fluctuations between good mobility and severe akinesia that occur within minutes, completely unrelated to his medication schedule. This on-off phenomenon has become disabling despite optimal dosing. Which of the following medications can be used as rescue therapy for acute off-periods, and what is its route of administration?",
+        "options": [
+            "Entacapone; oral tablet taken with levodopa",
+            "Apomorphine; subcutaneous injection as needed",
+            "Selegiline; oral daily maintenance therapy",
+            "Amantadine; intravenous infusion only",
+            "Ropinirole; transdermal patch continuous"
+        ],
+        "correct": 1,
+        "explanation": "Apomorphine is a potent non-ergoline dopamine agonist (D1/D2) administered as a subcutaneous injection for acute rescue of unpredictable off-periods in advanced Parkinson's disease. It has rapid onset (5-15 minutes) and short duration (45-60 minutes). Severe nausea is common; pretreatment with trimethobenzamide (or domperidone where available) is required starting 3 days before first use. Unlike oral therapies, apomorphine does not require intact gastrointestinal absorption and acts directly on postsynaptic receptors, making it effective even in patients with advanced disease and limited presynaptic terminals."
+    },
+    {
+        "id": 77,
+        "question": "Which of the following correctly describes the mechanism of action of triptans such as sumatriptan in the acute treatment of migraine? Triptans are first-line therapy for moderate-to-severe migraine attacks and are available in oral, subcutaneous, intranasal, and transdermal formulations. They are not effective for other headache types such as tension-type headache or cluster headache prophylaxis. Understanding their mechanism helps explain their contraindications in patients with certain cardiovascular conditions.",
+        "options": [
+            "Non-selective beta-adrenergic blockade",
+            "Selective 5-HT1B and 5-HT1D receptor agonism",
+            "CGRP receptor antagonism on trigeminal nerves",
+            "Dopamine D2 receptor blockade in chemoreceptor zone",
+            "COX-2 selective inhibition in cerebral vessels"
+        ],
+        "correct": 1,
+        "explanation": "Triptans are selective 5-HT1B/1D receptor agonists. 5-HT1B agonism constricts dilated cerebral and meningeal arteries, reducing the vasodilation component of migraine pain. 5-HT1D agonism inhibits CGRP release from trigeminal nerve terminals, reducing neurogenic inflammation and pain transmission to the trigeminal nucleus caudalis. Triptans are contraindicated in coronary artery disease, uncontrolled hypertension, and hemiplegic migraine due to 5-HT1B-mediated coronary vasoconstriction. Subcutaneous sumatriptan has the fastest onset (10-15 minutes)."
+    },
+    {
+        "id": 78,
+        "question": "A 30-year-old woman with a history of recurrent seizures is started on lamotrigine as monotherapy. Her physician emphasizes the importance of slow dose titration over 6-8 weeks. She asks why she cannot just start at the full dose. Which of the following is the most serious adverse effect that slow titration is designed to prevent, and what is the incidence of this reaction with rapid dose escalation?",
+        "options": [
+            "Hepatotoxicity; occurs in 5 percent of patients",
+            "Stevens-Johnson syndrome; risk is 0.3-0.8 percent but increases with rapid titration",
+            "Aplastic anemia; occurs in 1 percent of patients",
+            "Pancreatitis; risk increases 10-fold with rapid dosing",
+            "Nephritis; occurs in 2 percent of patients"
+        ],
+        "correct": 1,
+        "explanation": "Lamotrigine is associated with Stevens-Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN) in approximately 0.3-0.8% of patients, primarily during the first 2-8 weeks of treatment. The risk is significantly increased by rapid dose escalation, high starting doses, and concomitant valproate use (which increases lamotrigine levels). Slow titration (starting at 25mg daily for 2 weeks, then 50mg for 2 weeks, then gradual increases) is essential to minimize risk. Patients must be instructed to report any rash immediately, as early discontinuation can prevent progression to life-threatening SJS/TEN."
+    },
+    {
+        "id": 79,
+        "question": "A 55-year-old man with chronic neuropathic pain from postherpetic neuralgia is prescribed gabapentin. He asks his pharmacist how this medication works differently from opioids or NSAIDs. Which of the following best describes the mechanism of action of gabapentin in treating neuropathic pain, and why does it require gradual dose titration over several weeks?",
+        "options": [
+            "Blocks voltage-gated sodium channels; rapid titration is safe",
+            "Binds to alpha-2-delta subunit of calcium channels; slow titration reduces CNS side effects",
+            "Activates GABAB receptors; no titration needed",
+            "Antagonizes NMDA receptors; titration prevents nephrotoxicity",
+            "Inhibits COX-2; titration prevents GI bleeding"
+        ],
+        "correct": 1,
+        "explanation": "Gabapentin binds to the alpha-2-delta subunit of voltage-gated calcium channels, particularly in the dorsal horn of the spinal cord. This reduces calcium influx into presynaptic terminals, decreasing release of excitatory neurotransmitters (glutamate, substance P, CGRP), which reduces central sensitization and hyperalgesia. Slow dose titration is required because rapid escalation causes dose-dependent CNS adverse effects including dizziness, somnolence, ataxia, and blurred vision. Gabapentin has zero abuse potential and no drug interactions, but bioavailability decreases at higher doses due to saturable intestinal absorption (L-amino acid transporter)."
+    },
+    {
+        "id": 80,
+        "question": "Which of the following correctly describes the mechanism by which valproate produces its teratogenic effects? Valproate is known to have the highest teratogenic risk among anti-epileptic drugs, particularly for neural tube defects. Women of childbearing potential should avoid valproate unless no alternative exists. Understanding the mechanism helps explain why folic acid supplementation, while recommended, does not eliminate the risk. Several mechanisms have been proposed to explain valproate's developmental toxicity.",
+        "options": [
+            "Folate antagonism and histone deacetylase (HDAC) inhibition",
+            "Vitamin K antagonism causing bleeding disorders",
+            "Direct neural tube necrosis from sodium channel blockade",
+            "Maternal hepatotoxicity causing secondary malnutrition",
+            "Placental vasoconstriction reducing fetal oxygenation"
+        ],
+        "correct": 0,
+        "explanation": "Valproate is believed to cause neural tube defects through multiple mechanisms including folate antagonism (interfering with folate metabolism and increasing homocysteine) and inhibition of histone deacetylase (HDAC), which alters gene expression during critical periods of neural tube closure. Valproate exposure increases neural tube defect risk to 1-2 percent (10-fold increase over baseline). High-dose folic acid (4-5 mg daily) is recommended but does not eliminate the risk. Valproate also increases risks of cardiac defects, cleft palate, hypospadias, and reduced IQ with intrauterine exposure. It is contraindicated in pregnancy whenever possible."
+    },
+
+
+    {
+        "id": 81,
+        "question": "A 62-year-old man with Parkinson's disease has been on levodopa/carbidopa for 8 years. He now experiences wearing-off phenomenon and peak-dose dyskinesias. His neurologist suggests adding a COMT inhibitor. Which of the following correctly describes the mechanism of entacapone, and what is the expected clinical benefit of adding this medication to his regimen?",
+        "options": [
+            "Inhibits MAO-B; reduces dopamine breakdown",
+            "Inhibits peripheral COMT; extends levodopa half-life",
+            "Blocks muscarinic receptors; reduces tremor",
+            "Activates dopamine D2 receptors; replaces levodopa",
+            "Inhibits NMDA receptors; reduces dyskinesia"
+        ],
+        "correct": 1,
+        "explanation": "Entacapone is a peripheral COMT inhibitor that prevents conversion of levodopa to 3-OMD, extending levodopa plasma half-life from 1.5 to 2.5 hours. This reduces daily off-time (wearing-off) by 1-2 hours without increasing peak levodopa concentration, thus not worsening dyskinesias. Unlike increasing levodopa dose which raises peak levels and exacerbates dyskinesias, entacapone prolongs duration of benefit. Common adverse effects include dyskinesia (already present), nausea, and orange-brown urine discoloration."
+    },
+    {
+        "id": 82,
+        "question": "Which of the following correctly describes the mechanism by which baclofen produces its muscle relaxant effects? Baclofen is used to treat spasticity associated with spinal cord injury, multiple sclerosis, and cerebral palsy. It is structurally similar to GABA but has a different mechanism of action than benzodiazepines or barbiturates. Understanding its mechanism helps explain why intrathecal administration is sometimes preferred over oral dosing for severe spasticity.",
+        "options": [
+            "GABAA receptor positive allosteric modulation",
+            "GABAB receptor agonist; reduces excitatory neurotransmitter release",
+            "Alpha-2 adrenergic receptor agonist; reduces sympathetic outflow",
+            "Direct muscle fiber depolarization blocking",
+            "Voltage-gated sodium channel blockade"
+        ],
+        "correct": 1,
+        "explanation": "Baclofen is a selective GABAB receptor agonist. Activation of presynaptic GABAB receptors in the spinal cord reduces calcium influx, decreasing release of excitatory neurotransmitters (glutamate, substance P) from primary afferent terminals. Activation of postsynaptic GABAB receptors increases potassium conductance, causing hyperpolarization. These effects reduce monosynaptic and polysynaptic reflexes, decreasing spasticity. Baclofen is structurally similar to GABA but does not activate GABAA receptors. Intrathecal baclofen delivers high concentrations to the spinal cord with minimal systemic adverse effects (sedation, weakness). Abrupt withdrawal can cause severe rebound spasticity and seizures."
+    },
+    {
+        "id": 83,
+        "question": "A 45-year-old woman with partial epilepsy is started on carbamazepine. After 6 weeks of therapy, her seizures are well-controlled, but she reports feeling dizzy and having double vision, especially about 2 hours after taking her medication. Her serum carbamazepine level is 10 mcg/mL (therapeutic range 4-12). Which of the following best explains her dose-dependent adverse effects, and what simple modification might help reduce these symptoms?",
+        "options": [
+            "Peak concentration toxicity; divide doses into smaller more frequent doses",
+            "Idiosyncratic reaction; discontinue carbamazepine",
+            "Metabolite accumulation; switch to oxcarbazepine",
+            "Drug interaction; check for interacting medications",
+            "Autoinduction phase; wait 2 more weeks for tolerance"
+        ],
+        "correct": 0,
+        "explanation": "Carbamazepine-induced dizziness, diplopia, and ataxia are dose-dependent adverse effects that correlate with peak plasma concentrations rather than trough levels. Even with therapeutic trough levels, peak levels may exceed the therapeutic window. Dividing the total daily dose into smaller, more frequent doses (e.g., three or four times daily instead of twice daily) reduces peak concentrations and may alleviate these symptoms. Extended-release formulations are also available. If symptoms persist despite divided dosing, the total daily dose may need reduction, though this risks seizure breakthrough."
+    },
+    {
+        "id": 84,
+        "question": "Which of the following correctly describes the mechanism by which pregabalin produces its therapeutic effects in neuropathic pain and fibromyalgia? Pregabalin is structurally related to gabapentin but has more predictable pharmacokinetics. It is also approved for partial seizures and generalized anxiety disorder. Understanding its mechanism helps explain its common adverse effects and the need for dose adjustment in renal impairment.",
+        "options": [
+            "Blocks voltage-gated sodium channels",
+            "Binds to alpha-2-delta subunit of voltage-gated calcium channels",
+            "Enhances GABAA receptor activity",
+            "Inhibits norepinephrine reuptake",
+            "Antagonizes NMDA receptors"
+        ],
+        "correct": 1,
+        "explanation": "Pregabalin binds to the alpha-2-delta subunit of voltage-gated calcium channels (similar to gabapentin but with higher affinity and more linear pharmacokinetics). This reduces calcium influx into presynaptic neurons in the dorsal horn, decreasing release of excitatory neurotransmitters (glutamate, substance P, norepinephrine, CGRP). This reduces central sensitization and hyperalgesia. Unlike gabapentin, pregabalin has linear bioavailability (90 percent) regardless of dose, more predictable absorption, and faster onset. Both drugs require dose adjustment in renal impairment. Common adverse effects include dizziness, somnolence, peripheral edema, and weight gain."
+    },
+    {
+        "id": 85,
+        "question": "A 50-year-old man with major depressive disorder and comorbid generalized anxiety disorder has failed fluoxetine and duloxetine. His psychiatrist prescribes vortioxetine, a newer antidepressant. He asks how this medication differs from the SSRIs he has taken before. Which of the following correctly describes a unique mechanism of vortioxetine that distinguishes it from traditional SSRIs?",
+        "options": [
+            "Selective serotonin reuptake inhibition only",
+            "Serotonin reuptake inhibition plus 5-HT1A agonism and 5-HT3 antagonism",
+            "Norepinephrine and dopamine reuptake inhibition",
+            "MAO-A inhibition with serotonin reuptake inhibition",
+            "Selective norepinephrine reuptake inhibition only"
+        ],
+        "correct": 1,
+        "explanation": "Vortioxetine has multiple mechanisms: it inhibits the serotonin transporter (SERT) like SSRIs, but also acts as a 5-HT1A receptor agonist, 5-HT1B receptor partial agonist, and 5-HT3 and 5-HT7 receptor antagonist. This multimodal activity may provide faster onset and benefits for cognitive symptoms in depression. Unlike SSRIs, vortioxetine does not cause significant sexual dysfunction or weight gain because of its 5-HT3 antagonism and lack of histaminic or adrenergic affinity. Common adverse effects include nausea (dose-dependent) and vomiting. Vortioxetine is also approved for generalized anxiety disorder in some countries."
+    },
+    {
+        "id": 86,
+        "question": "A 28-year-old woman with new-onset focal epilepsy is started on levetiracetam. She asks her neurologist how this medication works and what side effects she should watch for. Which of the following correctly describes the mechanism of action of levetiracetam, and what is a unique pharmacokinetic advantage of this medication compared to older anti-epileptic drugs?",
+        "options": [
+            "Blocks sodium channels; no drug interactions",
+            "Binds to synaptic vesicle protein SV2A; no hepatic metabolism or drug interactions",
+            "Enhances GABA synthesis; requires liver function monitoring",
+            "Blocks calcium channels; induces CYP450 enzymes",
+            "Inhibits carbonic anhydrase; causes kidney stones"
+        ],
+        "correct": 1,
+        "explanation": "Levetiracetam binds to synaptic vesicle protein SV2A, modulating neurotransmitter release. Its precise antiepileptic mechanism remains incompletely understood but likely involves reduced glutamate release. A major pharmacokinetic advantage is that levetiracetam is primarily excreted unchanged in urine (66 percent) with minimal hepatic metabolism, resulting in no significant drug interactions and no need for monitoring of liver function. The most concerning adverse effect is behavioral changes (irritability, aggression, hostility, psychosis), occurring in 5-10 percent of patients, more commonly at higher doses and in patients with pre-existing psychiatric conditions. Dose adjustment is required in renal impairment."
+    },
+    {
+        "id": 87,
+        "question": "Which of the following correctly describes the mechanism by which monoamine oxidase inhibitors (MAOIs) produce their antidepressant effects? MAOIs are considered third-line agents for depression due to their adverse effect profile and dietary restrictions. However, they remain important for treatment-resistant depression and atypical depression characterized by reversed vegetative features (hypersomnia, hyperphagia, leaden paralysis). Understanding their mechanism helps explain their efficacy in these specific populations.",
+        "options": [
+            "Selective serotonin reuptake inhibition",
+            "Irreversible inhibition of MAO-A and MAO-B; increases serotonin, norepinephrine, and dopamine",
+            "Selective norepinephrine reuptake inhibition",
+            "Dopamine D2 receptor antagonism",
+            "NMDA receptor antagonism with rapid onset"
+        ],
+        "correct": 1,
+        "explanation": "MAOIs irreversibly inhibit MAO-A (metabolizes serotonin and norepinephrine) and MAO-B (metabolizes dopamine), increasing all three monoamines in the synapse. This broad mechanism may explain their efficacy in atypical depression and treatment-resistant cases. Phenelzine and tranylcypromine are non-selective irreversible MAOIs requiring dietary tyramine restriction. Selegiline at standard Parkinson's doses (5-10 mg) is MAO-B selective, but at antidepressant doses (>20 mg) loses selectivity and also requires tyramine restriction. The transdermal selegiline patch at low doses may avoid tyramine interactions due to first-pass avoidance."
+    },
+    {
+        "id": 88,
+        "question": "A 35-year-old woman with chronic tension-type headache is prescribed amitriptyline for prevention. She asks her physician how an antidepressant helps her headaches. Which of the following best explains the mechanism of amitriptyline in tension-type headache prophylaxis, and what is an important difference between the doses used for depression versus headache prevention?",
+        "options": [
+            "Serotonin reuptake inhibition only; similar doses for both",
+            "Norepinephrine reuptake and muscarinic blockade; headache doses are lower than depression doses",
+            "Dopamine D2 blockade; headache doses are twice depression doses",
+            "GABA potentiation; doses are titrated to sedation",
+            "Calcium channel blockade; doses are weight-based only"
+        ],
+        "correct": 1,
+        "explanation": "Amitriptyline is a tricyclic antidepressant that inhibits both serotonin and norepinephrine reuptake. In tension-type headache prophylaxis, it is thought to work by enhancing descending pain inhibitory pathways and by its sedative effects reducing muscle tension. Importantly, headache prophylaxis doses (10-75 mg nightly) are significantly lower than depression doses (150-300 mg daily). At these low doses, the anticholinergic and antihistaminic adverse effects (dry mouth, constipation, sedation) are still present but less severe. The medication is typically taken at bedtime to utilize the sedative effect for sleep improvement. Response may take 4-6 weeks."
+    },
+    {
+        "id": 89,
+        "question": "A 72-year-old man with Parkinson's disease is started on rasagiline as adjunctive therapy. He asks his neurologist how this new medication works differently from his levodopa. Which of the following correctly describes the mechanism of action of rasagiline, and what is a significant drug interaction that patients must be warned about?",
+        "options": [
+            "COMT inhibitor; interacts with warfarin",
+            "MAO-B inhibitor; avoid SSRIs and meperidine due to serotonin syndrome risk",
+            "Dopamine agonist; causes impulse control disorders",
+            "NMDA antagonist; requires renal dose adjustment",
+            "Anticholinergic; causes urinary retention"
+        ],
+        "correct": 1,
+        "explanation": "Rasagiline is a selective, irreversible MAO-B inhibitor that increases dopamine availability in the striatum by reducing its metabolism. Unlike selegiline, rasagiline is not metabolized to amphetamine derivatives. At standard Parkinson's doses (0.5-1 mg daily), MAO-B selectivity is maintained, but at higher doses or in susceptible individuals, MAO-A inhibition can occur. Therefore, patients should avoid SSRIs, SNRIs, TCAs, meperidine, and other serotonergic drugs due to risk of serotonin syndrome (hypertension, hyperthermia, myoclonus). Unlike non-selective MAOIs, tyramine restriction is not required at standard Parkinson's doses. Rasagiline may also have neuroprotective effects in preclinical studies."
+    },
+    {
+        "id": 90,
+        "question": "Which of the following correctly describes the mechanism by which zonisamide produces its anti-epileptic effects? Zonisamide is a broad-spectrum anti-epileptic drug used as adjunctive therapy for partial and generalized seizures. It is structurally related to sulfonamides and shares some adverse effects with topiramate. Understanding its multiple mechanisms helps explain its efficacy across different seizure types and its unique adverse effect profile.",
+        "options": [
+            "Blocks sodium channels only",
+            "Blocks T-type calcium channels and sodium channels; inhibits carbonic anhydrase",
+            "Enhances GABA synthesis; no other mechanisms",
+            "Blocks AMPA receptors; no carbonic anhydrase effects",
+            "Binds to SV2A; similar to levetiracetam"
+        ],
+        "correct": 1,
+        "explanation": "Zonisamide has multiple mechanisms: it blocks voltage-gated sodium channels and T-type calcium channels, and it also weakly inhibits carbonic anhydrase (similar to topiramate). This broad mechanism explains its efficacy in both partial and generalized seizures. Because it is structurally related to sulfonamides, patients with sulfa allergy may have cross-reactivity (though risk is low, caution is advised). Carbonic anhydrase inhibition can cause metabolic acidosis, kidney stones (calcium phosphate), and paresthesias. Zonisamide also causes weight loss, which may be beneficial in some patients but concerning in others. Oligohidrosis (decreased sweating) with hyperthermia has been reported, particularly in children, requiring patient education about heat exposure."
+    },
+
+
+
+    {
+        "id": 91,
+        "question": "A 65-year-old man with Parkinson's disease has been on levodopa/carbidopa for 9 years. He now experiences severe off-periods with freezing of gait and falls. His neurologist considers adding a dopamine agonist. Which of the following is a non-ergot dopamine agonist commonly used as adjunctive therapy, and what is a significant adverse effect unique to dopamine agonists that patients should be warned about before starting therapy?",
+        "options": [
+            "Bromocriptine; causes pulmonary fibrosis",
+            "Pramipexole; causes impulse control disorders",
+            "Selegiline; causes hypertensive crisis",
+            "Entacapone; causes orange urine discoloration",
+            "Amantadine; causes livedo reticularis"
+        ],
+        "correct": 1,
+        "explanation": "Pramipexole is a non-ergoline dopamine agonist with high selectivity for D2 and D3 receptors. A significant adverse effect unique to dopamine agonists is impulse control disorders (pathological gambling, hypersexuality, compulsive shopping, binge eating), occurring in 5-15 percent of patients. These behaviors may resolve upon dose reduction or discontinuation. Unlike ergot-derived agonists (bromocriptine, pergolide), non-ergot agonists do not cause cardiac valve fibrosis or pulmonary fibrosis. Other common adverse effects include nausea, orthostatic hypotension, hallucinations, and sudden sleep onset episodes."
+    },
+    {
+        "id": 92,
+        "question": "Which of the following correctly describes the mechanism by which topiramate produces its anti-epileptic and migraine prophylactic effects? Topiramate is a broad-spectrum anti-epileptic drug also approved for migraine prevention. It is associated with several unique adverse effects including cognitive slowing and paresthesias. Understanding its multiple mechanisms helps explain both its efficacy and its distinctive side effect profile. Patients often require slow dose titration to improve tolerability.",
+        "options": [
+            "Selective T-type calcium channel blockade",
+            "Multiple mechanisms: sodium channel blockade, GABA potentiation, AMPA antagonism, and carbonic anhydrase inhibition",
+            "Selective AMPA receptor antagonism only",
+            "GABA transaminase inhibition and MAO-B inhibition",
+            "Selective sodium channel blockade with no other effects"
+        ],
+        "correct": 1,
+        "explanation": "Topiramate has multiple mechanisms: blocks voltage-gated sodium channels, potentiates GABA-A receptor activity (enhancing inhibition), antagonizes AMPA/kainate glutamate receptors (reducing excitation), and weakly inhibits carbonic anhydrase. Carbonic anhydrase inhibition causes metabolic acidosis, which produces paresthesias (tingling of extremities and perioral region) and increases risk of kidney stones (calcium phosphate). Cognitive adverse effects (word-finding difficulty, confusion, memory impairment) occur in 10-20 percent of patients and may improve with slow titration or dose reduction. Topiramate also causes weight loss, which may be beneficial in some patients."
+    },
+    {
+        "id": 93,
+        "question": "A 42-year-old woman with trigeminal neuralgia has failed carbamazepine due to severe hyponatremia and dizziness. Her neurologist prescribes oxcarbazepine. She asks how this medication is different from carbamazepine and whether she will have the same side effects. Which of the following correctly describes a key pharmacological difference between oxcarbazepine and carbamazepine that explains its better tolerability profile?",
+        "options": [
+            "Oxcarbazepine does not block sodium channels",
+            "Oxcarbazepine does not form the toxic epoxide metabolite and is a weaker CYP450 inducer",
+            "Oxcarbazepine has no active metabolite and requires renal adjustment only",
+            "Oxcarbazepine is more potent and requires much lower doses",
+            "Oxcarbazepine has 100 percent bioavailability and no food interactions"
+        ],
+        "correct": 1,
+        "explanation": "Oxcarbazepine is a structural analogue of carbamazepine with a similar mechanism (sodium channel blockade) but different metabolism. It undergoes rapid reduction to its active metabolite (monohydroxy derivative, MHD) without forming the toxic epoxide metabolite that contributes to carbamazepine's adverse effects (including hyponatremia, rash, and hematologic reactions). Oxcarbazepine is a weaker inducer of CYP450 enzymes, resulting in fewer drug interactions. It is generally better tolerated with lower rates of hyponatremia, dizziness, and rash. However, cross-hypersensitivity occurs in approximately 25-30 percent of patients with carbamazepine allergy. Hyponatremia can still occur but is less common."
+    },
+    {
+        "id": 94,
+        "question": "Which of the following correctly describes the mechanism by which clonidine produces its antihypertensive and sedative effects? Clonidine is an centrally acting alpha-2 adrenergic agonist used for hypertension, ADHD, and management of opioid withdrawal. It can also reduce symptoms of autonomic hyperactivity in alcohol withdrawal. Understanding its mechanism helps explain its adverse effects including sedation, dry mouth, and rebound hypertension upon abrupt discontinuation.",
+        "options": [
+            "Alpha-1 adrenergic receptor blockade",
+            "Alpha-2 adrenergic receptor agonism; reduces sympathetic outflow from brainstem",
+            "Beta-1 adrenergic receptor blockade",
+            "Calcium channel blockade in vascular smooth muscle",
+            "Angiotensin-converting enzyme inhibition"
+        ],
+        "correct": 1,
+        "explanation": "Clonidine is a centrally acting alpha-2 adrenergic receptor agonist. It stimulates presynaptic alpha-2 receptors in the nucleus tractus solitarius and locus coeruleus, reducing sympathetic outflow from the brainstem to the periphery. This decreases peripheral vascular resistance, heart rate, and blood pressure. The same mechanism produces sedation (by reducing locus coeruleus norepinephrine release) and reduces opioid withdrawal symptoms. Common adverse effects include sedation (30-40 percent), dry mouth (40 percent), and dizziness. Abrupt discontinuation can cause rebound hypertension due to upregulation of alpha-2 receptors. Clonidine is also used off-label for ADHD (improves hyperactivity) and post-traumatic stress disorder (reduces nightmares)."
+    },
+    {
+        "id": 95,
+        "question": "A 35-year-old man with generalized anxiety disorder has been taking buspirone for 3 weeks. He returns to his physician and reports that he feels no improvement and is frustrated because the medication is not working like the benzodiazepine he took previously. Which of the following correctly explains the delayed onset of buspirone and how it differs pharmacologically from benzodiazepines?",
+        "options": [
+            "Buspirone requires 8-12 weeks of therapy; benzodiazepines work in 1-2 weeks",
+            "Buspirone is a 5-HT1A partial agonist requiring 2-4 weeks for autoreceptor desensitization; benzodiazepines are direct GABAA modulators with immediate effect",
+            "Buspirone must be dosed four times daily; once-daily dosing is ineffective",
+            "Buspirone is ineffective in patients who have previously taken benzodiazepines",
+            "Buspirone requires titration to 60 mg daily; lower doses have no effect"
+        ],
+        "correct": 1,
+        "explanation": "Buspirone is a partial agonist at presynaptic and postsynaptic 5-HT1A receptors. Its delayed onset (2-4 weeks) results from the time required for desensitization of presynaptic 5-HT1A autoreceptors in the raphe nuclei, which initially decrease serotonin firing before therapeutic adaptation occurs. Unlike benzodiazepines which are direct positive allosteric modulators of GABAA receptors with immediate anxiolytic effect (minutes to hours), buspirone has no immediate effect, no sedative or muscle relaxant properties, no abuse potential, and no withdrawal syndrome. It is ineffective for panic disorder and not useful as an as-needed anxiolytic. Patients must be counseled about this delayed onset to prevent premature discontinuation. Unlike SSRIs, buspirone does not cause sexual dysfunction or weight gain."
+    },
+    {
+        "id": 96,
+        "question": "A 58-year-old man with chronic neuropathic pain from spinal cord injury has failed gabapentin and duloxetine. His pain specialist prescribes pregabalin. He asks how this medication differs from gabapentin and why his doctor is trying it after gabapentin failed. Which of the following correctly describes a pharmacokinetic advantage of pregabalin over gabapentin that may explain its use in patients who failed gabapentin therapy?",
+        "options": [
+            "Pregabalin has no CNS adverse effects",
+            "Pregabalin has linear and more predictable bioavailability regardless of dose",
+            "Pregabalin does not require renal dose adjustment",
+            "Pregabalin has no drug interactions; gabapentin has many",
+            "Pregabalin works immediately; gabapentin requires 6 weeks"
+        ],
+        "correct": 1,
+        "explanation": "Pregabalin has linear pharmacokinetics with 90 percent bioavailability across all doses, whereas gabapentin has saturable intestinal absorption via the L-amino acid transporter, resulting in decreasing bioavailability at higher doses (60 percent at 300 mg, 35 percent at 1200 mg, 30 percent at 2400 mg). This means pregabalin provides more predictable dose-response relationships and may be effective in some patients who failed gabapentin due to poor absorption or suboptimal dosing. Both drugs bind to the alpha-2-delta subunit of voltage-gated calcium channels, reduce neurotransmitter release, require dose adjustment in renal impairment, and have similar adverse effects (dizziness, somnolence, peripheral edema). Pregabalin has faster onset (within 1 week) and is dosed twice daily versus three times daily for gabapentin."
+    },
+    {
+        "id": 97,
+        "question": "A 28-year-old woman with migraines with aura is prescribed sumatriptan for acute treatment. She has a history of mild asthma but no cardiovascular disease. Her friend told her that migraine medications can cause heart problems. Which of the following correctly explains the contraindications to triptan therapy, and why is this patient not at risk based on her medical history?",
+        "options": [
+            "Triptans cause bradycardia; asthma patients are at risk",
+            "Triptans cause coronary vasospasm via 5-HT1B receptors; contraindicated in coronary artery disease, not asthma",
+            "Triptans cause bronchospasm via 5-HT2 receptors; contraindicated in asthma",
+            "Triptans cause QT prolongation; all patients need ECG before use",
+            "Triptans cause hypertension; contraindicated in all patients"
+        ],
+        "correct": 1,
+        "explanation": "Triptans are 5-HT1B/1D receptor agonists. 5-HT1B agonism causes vasoconstriction of coronary arteries and cerebral vessels. Therefore, triptans are absolutely contraindicated in patients with coronary artery disease, history of myocardial infarction, uncontrolled hypertension, Prinzmetal angina, hemiplegic migraine, or basilar migraine. Asthma is not a contraindication because 5-HT1B receptors are not significantly expressed on bronchial smooth muscle. However, if the patient has cardiac risk factors (smoking, diabetes, hypertension, hyperlipidemia, obesity, family history), cardiac evaluation may be warranted before prescribing triptans. Subcutaneous sumatriptan has the highest cardiovascular risk due to rapid absorption and high peak levels."
+    },
+    {
+        "id": 98,
+        "question": "Which of the following correctly describes the mechanism by which memantine produces its therapeutic effects in Alzheimer's disease? Memantine is approved for moderate-to-severe Alzheimer's disease, often used in combination with donepezil. Unlike cholinesterase inhibitors, memantine works through a different mechanism. Understanding this mechanism helps explain its adverse effect profile and why it does not cause the gastrointestinal side effects seen with donepezil.",
+        "options": [
+            "Reversible acetylcholinesterase inhibition",
+            "Non-competitive NMDA receptor antagonist; reduces glutamate-mediated excitotoxicity",
+            "Irreversible butyrylcholinesterase inhibition",
+            "Dopamine D2 receptor agonist",
+            "Serotonin 5-HT1A partial agonist"
+        ],
+        "correct": 1,
+        "explanation": "Memantine is a non-competitive, low-to-moderate affinity NMDA receptor antagonist that binds preferentially to open channels. In Alzheimer's disease, chronic glutamate overstimulation causes excessive calcium influx through NMDA receptors, leading to mitochondrial dysfunction, oxidative stress, and neuronal death (excitotoxicity). Memantine blocks pathological glutamate activation while preserving normal physiological neurotransmission, unlike high-affinity antagonists (ketamine, MK-801) which cause psychotomimetic effects. Memantine has no effect on acetylcholine levels, so it does not cause the gastrointestinal side effects (nausea, vomiting, diarrhea) seen with cholinesterase inhibitors. Common adverse effects include dizziness, headache, and confusion. It is renally excreted and requires dose adjustment in renal impairment."
+    },
+    {
+        "id": 99,
+        "question": "A 25-year-old man with severe traumatic brain injury develops increased intracranial pressure (ICP) refractory to mannitol. His neurosurgeon considers starting barbiturate coma therapy. Which of the following correctly describes the mechanism by which barbiturates reduce elevated ICP, and what is the major risk of this therapy that requires intensive monitoring?",
+        "options": [
+            "Barbiturates cause diuresis; risk of electrolyte imbalance",
+            "Barbiturates reduce cerebral metabolic rate and cerebral blood flow; risk of hypotension and immunosuppression",
+            "Barbiturates are osmotic agents; risk of kidney failure",
+            "Barbiturates block sodium channels; risk of cardiac arrhythmias",
+            "Barbiturates enhance GABA; risk of respiratory depression"
+        ],
+        "correct": 1,
+        "explanation": "Barbiturates (pentobarbital, thiopental) reduce intracranial pressure by suppressing cerebral electrical activity, reducing cerebral metabolic rate of oxygen (CMRO2), and consequently decreasing cerebral blood flow (CBF). This vasoconstriction reduces cerebral blood volume, lowering ICP. However, barbiturate coma causes significant systemic adverse effects including hypotension (due to myocardial depression and vasodilation), immunosuppression (increased infection risk), prolonged mechanical ventilation, and ileus. Barbiturate therapy requires intensive monitoring of ICP, blood pressure (often requiring vasopressors), EEG (for burst suppression), and serum drug levels. The therapeutic window is narrow, and weaning must be gradual to prevent rebound intracranial hypertension. Other ICP treatments include mannitol, hyperventilation, hypertonic saline, decompressive craniectomy, and therapeutic hypothermia."
+    },
+    {
+        "id": 100,
+        "question": "Which of the following correctly describes the mechanism by which rituximab produces its therapeutic effects in autoimmune neurological disorders such as neuromyelitis optica and myasthenia gravis? Rituximab is a monoclonal antibody originally developed for B-cell lymphomas but now used increasingly in autoimmune neurological conditions. Understanding its mechanism helps explain its delayed onset of action and its adverse effect profile including infusion reactions and risk of infections.",
+        "options": [
+            "Blocks TNF-alpha; reduces systemic inflammation",
+            "Depletes CD20-positive B-cells; reduces autoantibody production",
+            "Blocks IL-6 receptors; reduces acute phase response",
+            "Inhibits complement C5; prevents membrane attack complex formation",
+            "Blocks CD3 on T-cells; induces immunosuppression"
+        ],
+        "correct": 1,
+        "explanation": "Rituximab is a chimeric monoclonal antibody that binds to CD20, a surface antigen expressed on pre-B-cells and mature B-cells (but not plasma cells). Binding induces B-cell depletion through antibody-dependent cell-mediated cytotoxicity (ADCC), complement-dependent cytotoxicity (CDC), and direct apoptosis. By depleting CD20-positive B-cells, rituximab reduces production of autoantibodies that drive several autoimmune neurological disorders including neuromyelitis optica (anti-AQP4 antibodies), MuSK-positive myasthenia gravis, and autoimmune encephalitis. Clinical response typically requires 2-3 months due to the time needed for pathogenic autoantibody clearance. Major adverse effects include infusion reactions (fever, chills, hypotension, bronchospasm), prolonged B-cell depletion with risk of infections (especially hepatitis B reactivation, progressive multifocal leukoencephalopathy), and hypogammaglobulinemia with long-term use."
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ];
+
+    // ============================================================
+    // DO NOT EDIT BELOW THIS LINE - The rendering engine works automatically
+    // ============================================================
+
+    let userAnswers = new Array(questions.length).fill(null);
+    let submitted = false;
+
+    function updateProgress() {
+        const answered = userAnswers.filter(a => a !== null).length;
+        const percentage = questions.length ? (answered / questions.length) * 100 : 0;
+        document.getElementById('progressText').innerHTML = `${answered}/${questions.length} Answered`;
+        document.getElementById('progressFill').style.width = percentage + '%';
+    }
+
+    function renderScorePanel(correctCount = null) {
+        const container = document.getElementById('scorePanelContainer');
+        if (!submitted) {
+            container.classList.add('hidden-panel');
+            container.innerHTML = '';
+        } else {
+            const score = correctCount !== null ? correctCount : 0;
+            container.classList.remove('hidden-panel');
+            container.innerHTML = `
+                <div class="score-title"><i class="fas fa-chart-simple"></i> Score</div>
+                <div class="score-value">${score}/${questions.length}</div>
+            `;
+        }
+    }
+
+    function renderMCQs() {
+        if (!questions.length) {
+            document.getElementById('mcqContent').innerHTML = '<div style="text-align:center;padding:40px;background:white;border-radius:24px;"><i class="fas fa-info-circle" style="font-size:2rem;color:#1ecbe1;"></i><p style="margin-top:15px;">No MCQs loaded yet. Paste your 100 pharmacology questions into the "questions" array in the script section.</p></div>';
+            return;
+        }
+
+        let html = '';
+        questions.forEach((q, idx) => {
+            const number = idx + 1;
+            const saved = userAnswers[idx];
+            let optionsHtml = '';
+            q.options.forEach((opt, optIdx) => {
+                let optionClass = 'option';
+                if (submitted) {
+                    if (optIdx === q.correct) optionClass += ' correct-option';
+                    else if (saved === optIdx && saved !== q.correct) optionClass += ' wrong-option';
+                    else if (saved === optIdx) optionClass += ' selected';
+                } else {
+                    if (saved === optIdx) optionClass += ' selected';
+                }
+                optionsHtml += `<div class="${optionClass}" data-q="${idx}" data-opt="${optIdx}">${String.fromCharCode(65+optIdx)}. ${opt}</div>`;
+            });
+            
+            let explClass = 'explanation-box';
+            let cardClass = '';
+            if (submitted) {
+                explClass += ' show';
+                if (saved === null) {
+                    cardClass = 'unanswered-ans';
+                } else if (saved === q.correct) {
+                    cardClass = 'correct-ans';
+                } else {
+                    cardClass = 'wrong-ans';
+                }
+            }
+            
+            html += `
+            <div class="mcq-card ${cardClass}" id="card-${idx}">
+                <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q${number}</div>
+                <div class="question-text">${escapeHtml(q.question)}</div>
+                <div class="options">${optionsHtml}</div>
+                <div class="${explClass}" id="exp-${idx}">
+                    <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+                    ${escapeHtml(q.explanation)}
+                </div>
+            </div>`;
+        });
+        
+        html += `<div class="submit-wrapper"><button id="submitBtn" class="primary-btn"><i class=""></i> Submit </button></div>`;
+        document.getElementById('mcqContent').innerHTML = html;
+        
+        const btn = document.getElementById('submitBtn');
+        if (btn) {
+            if (submitted) {
+                btn.innerHTML = '<i class=""></i> Submitted';
+                btn.classList.add('disabled-btn');
+                btn.disabled = true;
+            } else {
+                btn.onclick = function() { submitMCQs(); };
+            }
+        }
+        
+        if (!submitted) {
+            document.querySelectorAll('#mcqContent .option').forEach(opt => {
+                opt.addEventListener('click', function(e) {
+                    if (submitted) return;
+                    const qIdx = this.dataset.q;
+                    const optIdx = parseInt(this.dataset.opt);
+                    const parentOptions = this.parentElement.children;
+                    for (let el of parentOptions) {
+                        el.classList.remove('selected');
+                    }
+                    this.classList.add('selected');
+                    userAnswers[qIdx] = optIdx;
+                    updateProgress();
+                });
+            });
+        }
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    window.submitMCQs = function() {
+        if (submitted) return;
+        submitted = true;
+        let correctCount = 0;
+        for (let i = 0; i < questions.length; i++) {
+            if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) correctCount++;
+        }
+        renderScorePanel(correctCount);
+        renderMCQs();
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.onload = function() {
+        renderScorePanel();
+        renderMCQs();
+        updateProgress();
+    };
+</script>
+</body>
+</html>
